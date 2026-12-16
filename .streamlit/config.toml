@@ -4,7 +4,12 @@ primaryColor = "#534AB7"
 backgroundColor = "#FFFFFF"
 secondaryBackgroundColor = "#F5F5F7"
 textColor = "#1F1F24"
-font = "sans serif"
+font = "Geist:https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap, sans-serif"
+baseFontSize = 14
+headingFontSizes = ["24px", "23px", "23px", "16px", "15px", "14px"]
+headingFontWeights = [600, 600, 600, 600, 600, 600]
+metricValueFontSize = "22px"
+metricValueFontWeight = 600
 
 [client]
 toolbarMode = "minimal"
