@@ -41,7 +41,9 @@ def _echo_icon():
     return im
 
 
-st.set_page_config(page_title="Echo", page_icon=_echo_icon(), layout="wide")
+_tab = (st.session_state.get("_goto") or {}).get("page") or st.session_state.get("page", "Overview")
+st.set_page_config(page_title=f"{_tab} · Echo" if st.session_state.get("entered") else "Echo",
+                   page_icon=_echo_icon(), layout="wide")
 SNAPSHOT = DATA_DIR / "demo_snapshot.json"
 ROOT = DATA_DIR.parent
 PAGES = ["Overview", "Product gaps", "Accounts", "Updates"]
@@ -54,37 +56,41 @@ CONTRIB_LABEL = {"primary_driver": "Primary driver", "material_contributor": "Ma
 S = st.session_state
 
 st.markdown("""<style>
-@import url('https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600;700;800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap');
-html, body, [class*="css"], .stMarkdown, .stText, button, input, textarea, select {font-family: 'Geist', sans-serif;}
-h1, h2, h3, h4 {font-family: 'Funnel Display', sans-serif !important; font-weight: 700 !important; letter-spacing: -0.02em;}
-[data-testid="stMetricValue"] {font-family: 'Funnel Display', sans-serif; font-weight: 700; letter-spacing: -0.02em;}
+@import url('https://fonts.googleapis.com/css2?family=Mona+Sans:wght@700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap');
+html, body, [class*="css"], .stMarkdown, .stText, button, input, textarea, select {font-family: 'Geist', sans-serif;
+  font-variant-numeric: tabular-nums;}
+h1, h2, h3, h4, h5, h6 {font-family: 'Geist', sans-serif !important; font-weight: 600 !important; letter-spacing: -0.01em;}
+[data-testid="stMetricValue"] {font-family: 'Geist', sans-serif; font-weight: 600; letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;}
+/* Impact cards in a gap: amounts stay close to the text around them */
+.st-key-impact [data-testid="stMetricValue"] {font-size: 16px !important;}
 code, .mono {font-family: 'Geist Mono', monospace !important; font-weight: 500;}
 .stApp {background: #F6F6F9;}
 .block-container {padding-top: 3.6rem; max-width: 1680px; padding-left: 2.5rem; padding-right: 2.5rem;}
 .band {background: #16142E; border-radius: 20px; padding: 30px 42px; margin-bottom: 18px; display:flex;
        align-items: center; gap: 40px; flex-wrap: wrap;}
 .band .wordmark {color: #FFFFFF;} .band .tagline {color: #D6D1FF; font-size: 1.62rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25;}
-.brand {display:flex; align-items:center; gap:18px;} .band img.wm {height: 64px; display:block;}
+.brand {display:flex; align-items:center; gap:18px;} .band img.wm {height: 52px; display:block;}
 [data-testid="stMetric"] {background:#FFFFFF; border:1px solid #E7E6EF; border-radius:12px; padding:12px 16px;}
 [data-testid="stVerticalBlockBorderWrapper"] {background:#FFFFFF;}
 [data-testid="stExpander"] details {background:#FFFFFF; border-radius:12px;}
 .stTabs [data-baseweb="tab-panel"] {background: transparent;}
-.wordmark {font-family: 'Funnel Display', sans-serif; font-weight: 700; font-size: 2.2rem; letter-spacing: -0.035em;
+.wordmark {font-family: 'Mona Sans', sans-serif; font-weight: 700; font-size: 2.2rem; letter-spacing: -0.035em;
            line-height: 1; color: #16142E;}
 .tagline {font-family: 'Geist', sans-serif; font-weight: 500; color: #5F5E66; font-size: 0.98rem;}
-.hero {font-family: 'Funnel Display', sans-serif; font-weight: 600; font-size: 1.6rem; letter-spacing: -0.02em;}
-.pill {display:inline-block; padding:1px 9px; border-radius:10px; font-size:0.78rem; margin:0 4px 3px 0; white-space:nowrap;}
+.hero {font-family: 'Geist', sans-serif; font-weight: 600; font-size: 23px; letter-spacing: -0.01em; color: #16142E;}
+.pill {display:inline-block; padding:1px 9px; border-radius:10px; font-size:12px; margin:0 4px 3px 0; white-space:nowrap;}
 .ai {background:#EEEDFE; color:#3C3489;} .ok {background:#EAF3DE; color:#27500A;} .risk {background:#FCEBEB; color:#791F1F;}
 .warn {background:#FAEEDA; color:#633806;} .crm {background:#E6F1FB; color:#0C447C;} .neutral {background:#F0F0F2; color:#45444B;}
-.small {font-size:0.84rem; color:#5F5E66;}
+.small {font-size:13px; color:#5F5E66;}
 .quote {border-left:3px solid #AFA9EC; padding:2px 0 2px 12px; margin:4px 0 2px 0;}
 .loop {display:flex; gap:0; margin: 6px 0 2px 0;}
 .loop > div {flex:1; padding:12px 16px; background:#FFFFFF; border:1px solid #E7E6EF; border-right:none;}
 .loop > div:last-child {border-right:1px solid #E7E6EF;}
 .loop > div:first-child {border-radius:12px 0 0 12px;} .loop > div:last-child {border-radius:0 12px 12px 0;}
-.loop .st {font-family:'Funnel Display',sans-serif; font-weight:700; font-size:0.95rem; letter-spacing:0.06em; color:#16142E;}
+.loop .st {font-family:'Geist',sans-serif; font-weight:600; font-size:12.5px; letter-spacing:0.07em; color:#16142E;}
 .loop > div:last-child .st {color:#E8603F;}
-.loop .ob {font-size:0.8rem; color:#5F5E66;} .loop .n {font-size:1.5rem; font-weight:600; color:#1F1F24;}
+.loop .ob {font-size:13px; color:#5F5E66;} .loop .n {font-size:22px; font-weight:600; color:#1F1F24;}
 /* view chips (saved views): filters, not navigation */
 [data-testid="stButtonGroup"] [role="radiogroup"] {gap: 6px; flex-wrap: wrap;}
 [data-testid="stButtonGroup"] button {border-radius: 999px !important; border: 1px solid #E2E0EC !important;
@@ -103,7 +109,7 @@ code, .mono {font-family: 'Geist Mono', monospace !important; font-weight: 500;}
 .st-key-navwrap button[data-selected="true"] p {font-weight:600;}
 /* role switch: "Viewing as" pills */
 .st-key-rolewrap [role="radiogroup"] {justify-content:flex-end; align-items:center;}
-.st-key-rolewrap [role="radiogroup"]::before {content:"VIEWING AS"; font-size:0.68rem; letter-spacing:0.09em;
+.st-key-rolewrap [role="radiogroup"]::before {content:"VIEWING AS"; font-size:11px; letter-spacing:0.09em;
   color:#8A8894; font-weight:600; margin-right:8px;}
 .st-key-rolewrap button {border-radius:999px !important; border:1px solid #E2E0EC !important; background:#FFFFFF !important;
   color:#45444B !important; margin-left:4px; padding:2px 12px !important;}
@@ -111,38 +117,102 @@ code, .mono {font-family: 'Geist Mono', monospace !important; font-weight: 500;}
 .st-key-rolewrap button[data-selected="true"] p::before {content:""; display:inline-block; width:7px; height:7px; border-radius:50%;
   background:#FF7A59; margin-right:7px; vertical-align:middle;}
 /* KPI accents: money at risk stands apart */
-.st-key-kpis [data-testid="stMetric"] {border-left:4px solid #DCD8FF;}
 .st-key-kpis [data-testid="stColumn"]:first-child [data-testid="stMetric"] {border-left:4px solid #A32D2D;}
 .st-key-kpis [data-testid="stColumn"]:first-child [data-testid="stMetricValue"] {color:#8B1E1E;}
 /* Echo Loop stage colors */
 .loop > div {border-top:3px solid #9B91FF;} .loop > div:nth-child(2) {border-top-color:#B7AFFF;}
 .loop > div:nth-child(3) {border-top-color:#16142E;} .loop > div:nth-child(4) {border-top-color:#FF7A59;}
 .loop > div {border-top-width:4px !important;}
-.loop .n {font-family:'Funnel Display',sans-serif; font-weight:700; font-size:1.7rem !important;}
+.loop .n {font-family:'Geist',sans-serif; font-weight:600; font-size:22px !important; font-variant-numeric: tabular-nums;}
 .changed {animation: glow 2.4s ease-out 1; border-radius:10px;}
 /* insight cards */
 .insight {background:#FFFFFF; border:1px solid #E7E6EF; border-left:4px solid #9B91FF; border-radius:12px; padding:14px 18px; margin:8px 0;}
 .insight.money {border-left-color:#A32D2D;}
-.insight .lbl {font-size:0.68rem; letter-spacing:0.09em; font-weight:700; color:#6D5EF5; margin-bottom:4px;}
+.insight .lbl {font-size:11px; letter-spacing:0.09em; font-weight:700; color:#6D5EF5; margin-bottom:4px;}
 .insight.money .lbl {color:#8B1E1E;}
-.insight .body {color:#2A2833; font-size:0.97rem; line-height:1.5;}
+.insight .body {color:#2A2833; font-size:14px; line-height:1.5;}
 /* What changed card */
 .wc {background:#FFFFFF; border:1px solid #E7E6EF; border-left:4px solid #FF7A59; border-radius:12px; padding:14px 18px;
      animation: glow 2.4s ease-out 1;}
-.wc .hd {font-size:0.68rem; letter-spacing:0.09em; font-weight:700; color:#E8603F; margin-bottom:8px;}
+.wc .hd {font-size:11px; letter-spacing:0.09em; font-weight:700; color:#E8603F; margin-bottom:8px;}
 .wc .move {display:flex; align-items:center; gap:10px; padding:8px 10px; background:#FFF3EF; border-radius:8px; margin-bottom:8px;}
-.wc .move b {color:#16142E;} .wc .move .sub {font-size:0.82rem; color:#5F5E66;}
-.chip {display:inline-block; padding:2px 9px; border-radius:999px; font-size:0.78rem; font-weight:600; white-space:nowrap;}
-.chip.up {background:#FF7A59; color:#FFFFFF;} .chip.risk {background:#FCEBEB; color:#8B1E1E;} .chip.neu {background:#EEEDFE; color:#3C3489;}
-.wc .row {display:flex; justify-content:space-between; align-items:center; padding:5px 0; border-top:1px solid #F0EFF5; font-size:0.9rem;}
+.wc .move {font-size:14px;} .wc .move b {color:#16142E; font-weight:600;} .wc .move .sub {font-size:13px; color:#5F5E66;}
+.chip {display:inline-block; padding:2px 9px; border-radius:999px; font-size:13px; font-weight:600; white-space:nowrap;}
+.chip.up {background:#FF7A59; color:#16142E;} .chip.risk {background:#FCEBEB; color:#8B1E1E;} .chip.neu {background:#EEEDFE; color:#3C3489;}
+.chip.good {background:#EAF3DE; color:#27500A;}
+.wc .why {font-size:13px; color:#16142E; margin-top:3px; font-style:italic;}
+.wc .q {display:inline-block; width:15px; height:15px; line-height:15px; text-align:center; border-radius:50%; border:1px solid #C9C7D6;
+  font-size:10px; color:#7A7887; cursor:help; margin-left:3px;} .wc .k {cursor:help;}
+.wc .row {display:flex; justify-content:space-between; align-items:center; padding:5px 0; border-top:1px solid #F0EFF5; font-size:14px;}
 .wc .row .k {color:#45444B;} .wc .row .v {color:#16142E; font-variant-numeric: tabular-nums;}
 /* Echo Loop stepper inside a gap */
 .stepper {display:flex; gap:0; margin:6px 0 14px 0;}
-.stepper .s {flex:1; padding:8px 12px; border-top:4px solid #E7E6EF; font-size:0.78rem; letter-spacing:0.08em; font-weight:700; color:#A9A7B5;}
+.stepper .s {flex:1; padding:8px 12px; border-top:4px solid #E7E6EF; font-size:12px; letter-spacing:0.08em; font-weight:700; color:#A9A7B5;}
 .stepper .s.done {color:#45444B;} .stepper .s.on {color:#16142E; background:#F7F6FD;}
 .stepper .s.hear.done, .stepper .s.hear.on {border-top-color:#9B91FF;} .stepper .s.see.done, .stepper .s.see.on {border-top-color:#B7AFFF;}
 .stepper .s.shape.done, .stepper .s.shape.on {border-top-color:#16142E;} .stepper .s.echo.done, .stepper .s.echo.on {border-top-color:#FF7A59; color:#E8603F;}
-.stepper .s .d {display:block; font-weight:500; letter-spacing:0; font-size:0.78rem; color:#7A7887; margin-top:2px;}
+.stepper .s .d {display:block; font-weight:500; letter-spacing:0; font-size:13px; color:#7A7887; margin-top:2px;}
+/* left sidebar (Ink) */
+section[data-testid="stSidebar"] {background:#16142E; min-width:248px !important; max-width:248px !important;}
+section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] {padding:14px 14px 0 14px; min-height:0;}
+section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button, section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] svg {color:#8E89B8 !important;}
+[data-testid="stSidebarContent"] {padding:0 !important;}
+[data-testid="stSidebarUserContent"] {padding:0 14px 16px 14px !important;}
+[data-testid="stSidebarUserContent"] > div > [data-testid="stVerticalBlock"] {min-height:calc(100vh - 104px); gap:2px;}
+[data-testid="stSidebarUserContent"] > div > [data-testid="stVerticalBlock"] > :has(.st-key-sidefoot) {margin-top:auto;}
+.sb-brand {display:flex; align-items:center; gap:10px; padding:0 10px 14px 10px; margin-top:-6px;}
+[data-testid="stSidebarUserContent"] [data-testid="stElementContainer"]:has(.sb-brand) {margin-bottom:26px;} .sb-brand img {height:23px; display:block;}
+[class*="st-key-nav_"] button {background:transparent !important; border:none !important; color:#CFCBEA !important;
+  justify-content:flex-start !important; padding:8px 10px !important; border-radius:8px !important; min-height:38px;}
+[class*="st-key-nav_"] button > div {justify-content:flex-start !important;}
+[class*="st-key-nav_"] button p {font-size:14px;}
+[class*="st-key-nav_"] button:hover {background:rgba(255,255,255,0.06) !important; color:#FFFFFF !important;}
+[class*="st-key-nav_on"] button {background:rgba(155,145,255,0.20) !important; color:#FFFFFF !important; box-shadow:inset 3px 0 0 #9B91FF;}
+[class*="st-key-nav_on"] button p {font-weight:600;}
+.st-key-sidefoot {margin-top:auto; gap:2px;}
+.sb-status {display:flex; align-items:center; gap:8px; font-size:12px; color:#8E89B8; padding:0 10px 8px 10px;}
+.sb-status .dot {width:7px; height:7px; border-radius:50%; background:#3FB27F; flex:0 0 7px;}
+[class*="st-key-me_"] {position:relative; margin-top:10px; padding-top:10px; border-top:1px solid rgba(207,203,234,0.18);}
+.me {display:flex; align-items:center; gap:10px; padding:8px; border-radius:10px; background:rgba(255,255,255,0.06); color:#FFFFFF;}
+.me .av {width:32px; height:32px; flex:0 0 32px; border-radius:50%; color:#16142E; font-weight:600; font-size:12px;
+  display:flex; align-items:center; justify-content:center;}
+.me .t {flex:1; min-width:0;} .me .n {display:block; font-size:13px; font-weight:600;}
+.me .r {display:block; font-size:12px; color:#CFCBEA;} .me .chev {color:#8E89B8; font-size:13px;}
+[class*="st-key-me_"] > :has([data-testid="stPopover"]) {position:absolute !important; left:0; right:0; bottom:0; top:10px; z-index:3; margin:0;}
+[class*="st-key-me_"] [data-testid="stPopover"], [class*="st-key-me_"] [data-testid="stPopover"] > div, [class*="st-key-me_"] [data-testid="stPopoverButton"] {height:100% !important; width:100% !important;}
+[class*="st-key-me_"] [data-testid="stPopoverButton"] {opacity:0; cursor:pointer;}
+.sv {font-size:11px; letter-spacing:0.09em; font-weight:600; color:#8A8894; padding:0 2px;}
+[class*="st-key-sw_"] button {border:none !important; background:transparent !important; justify-content:flex-start !important;}
+[class*="st-key-sw_"] button > div {justify-content:flex-start !important;}
+[class*="st-key-sw_"] button:hover {background:#F1F0F8 !important;}
+[data-testid="stHeaderActionElements"] {display:none !important;}
+/* Admin inner menu */
+.st-key-adminnav {background:#FFFFFF; border:1px solid #E7E6EF; border-radius:12px; padding:8px; gap:2px;}
+[class*="st-key-anav_"] button {background:transparent !important; border:none !important; justify-content:flex-start !important;
+  padding:6px 10px !important; min-height:34px; border-radius:8px !important; color:#45444B !important;}
+[class*="st-key-anav_"] button > div {justify-content:flex-start !important;}
+[class*="st-key-anav_"] button:hover {background:#F6F6F9 !important;}
+[class*="st-key-anav_on"] button {background:#EEEDFE !important; color:#2E2870 !important;}
+[class*="st-key-anav_on"] button p {font-weight:600;}
+.admin-help {font-size:14px; color:#45444B; line-height:1.5; margin:-6px 0 6px 0; max-width:760px;}
+/* How Echo works */
+.how-sub {font-size:15px; color:#6B6979; margin:-4px 0 18px 0;}
+.how {display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px;}
+.how > div {background:#FFFFFF; border:1px solid #E7E6EF; border-top:4px solid; border-radius:12px; padding:16px 18px;}
+.how .st {font-size:12.5px; font-weight:600; letter-spacing:0.07em;} .how .tx {font-size:14px; line-height:1.5; color:#45444B; margin-top:8px;}
+.how .who {font-size:12.5px; color:#6B6979; margin-top:10px;}
+.how-line {margin:14px 0; background:#FFFFFF; border:1px solid #E7E6EF; border-radius:12px; padding:14px 18px; display:flex;
+  flex-wrap:wrap; gap:8px 28px; font-size:14px;} .how-line span {color:#6B6979;}
+@media (max-width: 640px) {
+  .block-container {padding-left:1rem !important; padding-right:1rem !important; padding-top:3.2rem !important;}
+  .how {grid-template-columns:1fr;}
+  .loop {flex-wrap:wrap;} .loop > div {flex:1 1 45%;}
+  .st-key-loopbtns {display:none;}
+  .st-key-filters [data-testid="stColumn"]:nth-child(2), .st-key-filters [data-testid="stColumn"]:nth-child(3),
+  .st-key-filters [data-testid="stColumn"]:nth-child(4) {display:none;}
+}
+section[data-testid="stSidebar"] iframe {display:block; height:0 !important;}
+section[data-testid="stSidebar"] [data-testid="stElementContainer"]:has(iframe) {display:none;}
 @keyframes glow {0% {background:#EEEDFE;} 100% {background:transparent;}}
 .converge {position:relative; height:70px; margin:6px 0;}
 .converge span {position:absolute; width:9px; height:9px; border-radius:50%; background:#9B91FF; top:30px; left:50%;
@@ -275,8 +345,16 @@ def pending_changes() -> dict:
 
 
 def business(ai, accounts):
-    return run_business_stage(ai, accounts, S.usage, S.settings, S.overrides, S.catalog, S.votes, S.risks,
-                              S.module_arr, S.decisions_seed)
+    """Rules stage, memoized per session so switching pages does not recompute. Entries keep their inputs alive,
+    so an id() can never be reused by a different object while its entry exists."""
+    key = (id(ai), id(accounts), json.dumps(S.overrides, sort_keys=True, default=str))
+    memo = S.setdefault("_biz_memo", {})
+    if key not in memo:
+        if len(memo) >= 8:
+            memo.clear()
+        memo[key] = (ai, accounts, run_business_stage(ai, accounts, S.usage, S.settings, S.overrides, S.catalog,
+                                                      S.votes, S.risks, S.module_arr, S.decisions_seed))
+    return memo[key][2]
 
 
 def summarize(res, processed) -> dict:
@@ -419,18 +497,168 @@ def on_nav():
 
 
 WORDMARK = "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"
-st.markdown('<div class="band"><span class="brand"><svg width="74" height="74" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M7.7 16.4 A18 18 0 0 1 31.6 7.7" stroke="#9B91FF" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M38.7 13.7 A18 18 0 0 1 34.3 38.7" stroke="#B7AFFF" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M25.6 41.9 A18 18 0 0 1 6.1 25.6" stroke="#FFFFFF" stroke-width="5.4" fill="none" stroke-linecap="round"/><circle cx="24" cy="24" r="6" fill="#FF7A59"/></svg><img class="wm" alt="Echo" src="data:image/png;base64,' + WORDMARK + '"></span>'
-            '<span class="tagline">Hear beyond the noise. See the pattern. Shape what\'s next.</span></div>',
-            unsafe_allow_html=True)
-NAV_ICON = {"Overview": ":material/dashboard:", "Product gaps": ":material/layers:",
-            "Accounts": ":material/apartment:", "Updates": ":material/campaign:"}
-h1, h3, h4 = st.columns([4.3, 3.4, 0.95], vertical_alignment="center")
-h1.container(key="navwrap").segmented_control(
-    "Navigation", PAGES, key="nav_sel", label_visibility="collapsed", on_change=on_nav,
-    format_func=lambda p: f"{NAV_ICON.get(p, '')} {p}")
-S.role = h3.container(key="rolewrap").segmented_control("Role", ROLES, key="role_sel",
-                                                        label_visibility="collapsed") or S.role
-h4.button("Admin", icon=":material/settings:", key="admin_btn", on_click=go, args=("Admin",), width="stretch")
+# ------------------------------------------------------------------ welcome: choose a role (production: from sign-in)
+PERSONAS = [
+    {"role": "Product", "name": "Amit Shor", "initials": "AS", "title": "Product Manager", "bg": "#9B91FF",
+     "sees": "Gaps to review and decisions waiting on you"},
+    {"role": "Customer Success", "name": "Emma Clark", "initials": "EC", "title": "Customer Success Manager",
+     "bg": "#FF7A59", "sees": "Your accounts at risk and customers to update"},
+    {"role": "RevOps", "name": "Sarah Kim", "initials": "SK", "title": "RevOps", "bg": "#B7AFFF",
+     "sees": "Data quality, unmatched signals and failed records"},
+]
+LOGO_SVG = ('<svg width="40" height="40" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">'
+            '<path d="M7.7 16.4 A18 18 0 0 1 31.6 7.7" stroke="#9B91FF" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
+            '<path d="M38.7 13.7 A18 18 0 0 1 34.3 38.7" stroke="#B7AFFF" stroke-width="4.4" fill="none" stroke-linecap="round"/>'
+            '<path d="M25.6 41.9 A18 18 0 0 1 6.1 25.6" stroke="#FFFFFF" stroke-width="5.4" fill="none" stroke-linecap="round"/>'
+            '<circle cx="24" cy="24" r="6" fill="#FF7A59"/></svg>')
+
+
+def pick_role(role):
+    S.pick = role
+
+
+def enter_app():
+    role = S.get("pick", S.role)
+    S.entered, S.role, S.role_sel = True, role, role
+    S.page, S.nav_sel, S.gap, S.account = "Overview", "Overview", None, None
+    if role == "Customer Success" and "Emma Clark" in set(S.accounts["csm"]):
+        S.csm_me = "Emma Clark"
+
+
+def welcome():
+    S.setdefault("pick", S.role if S.role in ROLES else "Product")
+    st.markdown("""<style>
+.stApp {background:#FAF8F5;}
+.block-container {padding:0 !important; max-width:none !important;}
+[data-testid="stHeader"] {background:transparent;}
+[data-testid="stElementContainer"]:has(style) {display:none;}
+.st-key-welcome [data-testid="stHorizontalBlock"] {gap:0;}
+.wl {background:#16142E; min-height:100vh; box-sizing:border-box; padding:52px 64px; display:flex; flex-direction:column;}
+.wl-logo {display:flex; align-items:center; gap:12px;} .wl-logo img {height:34px; display:block;}
+.wl-mid {flex:1; display:flex; flex-direction:column; justify-content:center; gap:22px; padding:40px 0;}
+.wl-tag {font-family:'Mona Sans',sans-serif; font-weight:700; font-size:48px; line-height:1.12; letter-spacing:-0.02em;}
+.wl .wl-sub, .stMarkdown .wl p.wl-sub {margin:0 !important; max-width:640px; font-family:'Geist',sans-serif !important; font-weight:400 !important;
+  font-size:19px !important; line-height:1.5 !important; color:#DDD9F5 !important;}
+.wl-foot {font-size:13px; color:#A9A4CF;}
+.st-key-wr {max-width:488px; margin:0 auto; padding:40px 24px; gap:14px;}
+.wr-title {font-family:'Geist',sans-serif; font-weight:600; font-size:24px; letter-spacing:-0.01em; color:#16142E; margin-bottom:6px;}
+[class*="st-key-rc_"] {position:relative; background:#FFFFFF; border:1px solid #E6E1D9; border-radius:12px; padding:16px 18px;
+  margin-bottom:6px; transition:border-color .15s;}
+[class*="st-key-rc_off"]:hover {border-color:#CBC4B8;}
+[class*="st-key-rc_on"] {background:#F4F2FF; border-color:#6D5EF5; box-shadow:0 0 0 1px #6D5EF5;}
+[class*="st-key-pick_"] {position:absolute !important; inset:0; z-index:3; margin:0 !important;}
+[class*="st-key-pick_"] button {width:100%; height:100%; opacity:0; cursor:pointer;}
+.rc {display:flex; gap:14px; align-items:flex-start;}
+.rc .av {width:40px; height:40px; flex:0 0 40px; border-radius:50%; color:#16142E; font-weight:600; font-size:14px;
+  display:flex; align-items:center; justify-content:center;}
+.rc .t {flex:1; min-width:0;} .rc .n {font-size:15px; font-weight:600; color:#16142E;}
+.rc .r {font-size:13px; color:#6B6979; margin-top:1px;} .rc .s {font-size:13.5px; color:#45444B; margin-top:6px;}
+@media (max-width: 640px) {
+  .wl {min-height:auto; padding:28px 24px 32px 24px;}
+  .wl-mid {padding:28px 0 6px 0; gap:14px;}
+  .wl-tag {font-size:32px;}
+  .wl .wl-sub, .stMarkdown .wl p.wl-sub {font-size:16px !important;}
+  .wl-foot {margin-top:18px;}
+  .st-key-wr {padding:28px 20px 40px 20px;}
+}
+.rc .ck {width:20px; height:20px; flex:0 0 20px; border-radius:50%; background:#6D5EF5; display:flex; align-items:center; justify-content:center;}
+.st-key-enter_btn button {background:#6D5EF5 !important; border-color:#6D5EF5 !important; color:#FFFFFF !important;
+  height:44px; border-radius:10px; margin-top:8px;}
+.st-key-enter_btn button:hover {background:#5B4DE8 !important; border-color:#5B4DE8 !important;}
+.st-key-enter_btn button p {font-size:14.5px; font-weight:600;}
+</style>""", unsafe_allow_html=True)
+    with st.container(key="welcome"):
+        left, right = st.columns([1.05, 1], vertical_alignment="center")
+        left.markdown(
+            f'<div class="wl"><div class="wl-logo">{LOGO_SVG}<img alt="Echo" src="data:image/png;base64,{WORDMARK}"></div>'
+            '<div class="wl-mid"><div class="wl-tag"><div style="color:#9B91FF">Hear beyond the noise.</div>'
+            '<div style="color:#B7AFFF">See the pattern.</div><div style="color:#FFFFFF">Shape what\'s next.</div></div>'
+            '<p class="wl-sub">Turn customer feedback into roadmap priorities backed by revenue data.</p></div>'
+            '<div class="wl-foot">Demo workspace · Illustrative data</div></div>', unsafe_allow_html=True)
+        with right.container(key="wr"):
+            st.markdown('<div class="wr-title">Choose your role</div>', unsafe_allow_html=True)
+            for i, p in enumerate(PERSONAS):
+                on = S.pick == p["role"]
+                check = ('<span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" '
+                         'stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/>'
+                         '</svg></span>') if on else ""
+                with st.container(key=f"rc_{'on' if on else 'off'}_{i}"):
+                    st.markdown(f'<div class="rc"><span class="av" style="background:{p["bg"]}">{p["initials"]}</span>'
+                                f'<div class="t"><div class="n">{p["name"]}</div><div class="r">{p["title"]}</div>'
+                                f'<div class="s">{p["sees"]}</div></div>{check}</div>', unsafe_allow_html=True)
+                    st.button(f"Choose {p['title']}", key=f"pick_{i}", on_click=pick_role, args=(p["role"],))
+            first = next(p["name"].split()[0] for p in PERSONAS if p["role"] == S.pick)
+            st.button(f"Continue as {first} →", key="enter_btn", type="primary", width="stretch", on_click=enter_app)
+
+
+if not S.get("entered"):
+    welcome()
+    st.stop()
+
+NAV = [("Overview", ":material/dashboard:"), ("Product gaps", ":material/layers:"),
+       ("Accounts", ":material/apartment:"), ("Updates", ":material/campaign:")]
+NAV_FOOT = [("How Echo works", ":material/help:"), ("Admin", ":material/settings:")]
+
+
+def nav_to(page):
+    S.gap = S.account = None
+    S._close_sb = S.get("_close_n", 0) + 1   # a new value each time, so the closing script runs on every navigation
+    S._close_n = S._close_sb
+    go(page)
+
+
+def switch_role(role):
+    S.role = role
+    if role == "Customer Success" and "Emma Clark" in set(S.accounts["csm"]):
+        S.csm_me = "Emma Clark"
+
+
+def last_run_label() -> str:
+    try:
+        mins = int((datetime.now() - datetime.strptime(S.runs[-1]["started_at"], "%Y-%m-%d %H:%M:%S")).total_seconds() // 60)
+    except (IndexError, KeyError, TypeError, ValueError):
+        return "Baseline loaded"
+    return "Updated just now" if mins < 1 else (f"Updated {mins} min ago" if mins < 60 else f"Updated {mins // 60} h ago")
+
+
+def nav_item(name, icon):
+    with st.container(key=f"nav_{'on' if S.page == name else 'off'}_{name.replace(' ', '_')}"):
+        st.button(name, icon=icon, key=f"navbtn_{name.replace(' ', '_')}", on_click=nav_to, args=(name,), width="stretch")
+
+
+ME = next((p for p in PERSONAS if p["role"] == S.role), PERSONAS[0])
+with st.sidebar:
+    st.markdown(f'<div class="sb-brand">{LOGO_SVG.replace("width=\"40\" height=\"40\"", "width=\"28\" height=\"28\"")}'
+                f'<img alt="Echo" src="data:image/png;base64,{WORDMARK}"></div>', unsafe_allow_html=True)
+    for _n, _i in NAV:
+        nav_item(_n, _i)
+    with st.container(key="sidefoot"):
+        n_sources = S.sources["channel"].nunique() + 2   # signal channels + CRM + usage
+        st.markdown(f'<div class="sb-status"><span class="dot"></span>{last_run_label()} · {n_sources} sources</div>',
+                    unsafe_allow_html=True)
+        for _n, _i in NAV_FOOT:
+            nav_item(_n, _i)
+        with st.container(key=f"me_{ME['initials']}"):   # new key per role, so the menu closes after a switch
+            st.markdown(f'<div class="me"><span class="av" style="background:{ME["bg"]}">{ME["initials"]}</span>'
+                        f'<span class="t"><span class="n">{ME["name"]}</span><span class="r">{ME["title"]}</span></span>'
+                        '<span class="chev">⌃</span></div>', unsafe_allow_html=True)
+            with st.popover("Switch view", width="stretch"):
+                st.markdown('<div class="sv">SWITCH VIEW</div>', unsafe_allow_html=True)
+                for _p in PERSONAS:
+                    st.button(f"{_p['name']} · {_p['title']}" + ("  ✓" if _p["role"] == S.role else ""),
+                              key=f"sw_{_p['initials']}", on_click=switch_role, args=(_p["role"],), width="stretch")
+
+_close_n = S.pop("_close_sb", 0)
+if _close_n:   # on a phone the sidebar is an overlay: close it after navigation
+    import streamlit.components.v1 as components
+    with st.sidebar:
+        components.html("<!-- " + str(_close_n) + " --><script>try{const w=window.parent;if(w.innerWidth<=640){"
+                        "const b=w.document.querySelector('[data-testid=stSidebarCollapseButton] button');"
+                        "if(b)b.click();}}catch(e){}</script>", height=0)
+
+if S.page in ("Overview", "Product gaps", "Accounts", "Updates") and not (S.page == "Product gaps" and S.gap) \
+        and not (S.page == "Accounts" and S.account):
+    st.markdown(f"### {S.page}")
 
 if S.ai is None:
     st.info(f"No saved AI run found. Run the analysis to process {len(S.sources)} signals "
@@ -439,16 +667,18 @@ if S.ai is None:
         if run_analysis(first=True):
             save_ws()
             st.rerun()
-    if S.page != "Admin":
+    if S.page not in ("Admin", "How Echo works"):
         st.stop()
 
 res_all = business(S.ai, S.accounts) if S.ai is not None else None
 
 # global filters (Overview header), applied to every workspace
 f = S.filters
-if res_all is not None and S.page != "Admin":
+_detail = (S.page == "Product gaps" and S.gap is not None and res_all is not None and S.gap in set(res_all.ranked["gap_id"])) \
+    or (S.page == "Accounts" and S.account is not None)
+if res_all is not None and S.page not in ("Admin", "How Echo works") and not _detail:
     pc = pending_changes()
-    c1, c2, c3, c4, c5 = st.columns([2.2, 1.6, 1.6, 1.3, 1.5])
+    c1, c2, c3, c4, c5 = st.container(key="filters").columns([2.2, 1.6, 1.6, 1.3, 1.5])
     f["search"] = c1.text_input("Search", f["search"], placeholder="Search gaps or accounts", label_visibility="collapsed")
     f["segments"] = c2.multiselect("Segment", sorted(S.accounts["segment"].unique()), f["segments"],
                                    placeholder="All segments", label_visibility="collapsed")
@@ -546,8 +776,8 @@ def what_changed():
     kp = []
     for k, v in b["kpi"].items():
         ov = a["kpi"].get(k, 0)
-        if round(v) != round(ov):
-            kp.append(f"{k}: {'+' if v > ov else '−'}{usd(abs(v - ov))} ({usd(ov)} → {usd(v)})")
+        if shown(v) != shown(ov):
+            kp.append(f"{k}: {'+' if v > ov else '−'}{usd(abs(shown(v) - shown(ov)))} ({usd(ov)} → {usd(v)})")
     return lines[:1] + kp + lines[1:]
 
 
@@ -572,38 +802,72 @@ def loop_stepper(g, res) -> str:
     return "<div class='stepper'>" + "".join(cells) + "</div>"
 
 
+def shown(x) -> float:
+    """The value exactly as usd() prints it, so a difference always matches the numbers on screen."""
+    x = float(x or 0)
+    if abs(x) >= 1e6:
+        return round(x / 1e4) * 1e4
+    if abs(x) >= 1e3:
+        return round(x / 1e3) * 1e3
+    return round(x)
+
+
+KPI_HELP = {"Revenue at risk": "Exposed ARR × risk probability × how much the gap drives the risk. Each account once.",
+            "Impacted ARR": "ARR of unique accounts affected by any open gap. Each account once."}
+
+
+def delta_chip(name, before, after) -> str:
+    d = shown(after) - shown(before)
+    if not d:
+        return ""
+    risky = name == "Revenue at risk"
+    cls = ("risk" if d > 0 else "good") if risky else "neu"
+    return f"<span class='chip {cls}'>{'▲' if d > 0 else '▼'} {usd(abs(d))}</span>"
+
+
 def what_changed_card() -> str:
     """The same comparison as what_changed(), laid out to show impact at a glance."""
     a, b = S.runs[-2]["summary"], S.runs[-1]["summary"]
     new_rec = len(set(b["source_ids"]) - set(a["source_ids"]))
-    html = [f"<div class='wc'><div class='hd'>{S.runs[-2]['run_id']} → {S.runs[-1]['run_id']} · "
-            f"{new_rec} NEW RECORD{'S' if new_rec != 1 else ''}</div>"]
+    html = [f"<div class='wc'><div class='hd'>BEFORE → AFTER · {new_rec} NEW RECORD{'S' if new_rec != 1 else ''}</div>"]
     moves = []
     for gid, g in b["gaps"].items():
         o = a["gaps"].get(gid)
         if o is None:
             moves.append((0, f"<div class='move'><span class='chip up'>NEW #{g['rank']}</span><div><b>{g['name']}</b>"
                              f"<div class='sub'>A new pattern is taking shape</div></div></div>"))
-        elif o["rank"] > g["rank"] or g["signals"] > o["signals"]:
-            bits = []
-            if g["signals"] > o["signals"]:
-                bits.append(f"+{g['signals'] - o['signals']} signals")
-            if round(g["impacted"]) != round(o["impacted"]):
-                bits.append(f"impacted ARR {usd(o['impacted'])} → {usd(g['impacted'])}")
-            if round(g["rar"]) != round(o["rar"]):
-                bits.append(f"revenue at risk {usd(o['rar'])} → {usd(g['rar'])}")
-            chip = f"▲ #{o['rank']} → #{g['rank']}" if o["rank"] > g["rank"] else f"#{g['rank']}"
-            moves.append((g["rank"], f"<div class='move'><span class='chip up'>{chip}</span><div><b>{g['name']}</b>"
-                                     f"<div class='sub'>{' · '.join(bits)}</div></div></div>"))
-    html += [m for _, m in sorted(moves)[:3]]
-    risky = {"Revenue at risk", "ARR at risk", "Unheard ARR at risk"}
-    for k, v in b["kpi"].items():
-        ov = a["kpi"].get(k, 0)
-        if round(v) == round(ov):
             continue
-        cls = "risk" if k in risky and v > ov else "neu"
-        html.append(f"<div class='row'><span class='k'>{k}</span><span class='v'>{usd(ov)} → {usd(v)} "
-                    f"<span class='chip {cls}'>{'+' if v > ov else '−'}{usd(abs(v - ov))}</span></span></div>")
+        if not (o["rank"] > g["rank"] or g["signals"] > o["signals"]):
+            continue
+        bits = []
+        if g["signals"] > o["signals"]:
+            bits.append(f"+{g['signals'] - o['signals']} signals")
+        if g.get("accounts", 0) > o.get("accounts", 0):
+            n = g["accounts"] - o["accounts"]
+            bits.append(f"+{n} account{'s' if n != 1 else ''}")
+        if shown(g["impacted"]) != shown(o["impacted"]):
+            bits.append(f"impacted ARR {usd(o['impacted'])} → {usd(g['impacted'])}")
+        if shown(g["rar"]) != shown(o["rar"]):
+            bits.append(f"revenue at risk {usd(o['rar'])} → {usd(g['rar'])}")
+        d_imp, d_rar = g["impacted"] - o["impacted"], g["rar"] - o["rar"]
+        why = ""
+        if o["rank"] > g["rank"]:
+            if d_imp > 0 and d_rar < 0.25 * d_imp:
+                why = "Moved up on reach: more accounts and more impacted ARR. Revenue at risk stays small."
+            elif d_rar > 0:
+                why = f"Moved up mainly on revenue at risk (▲ {usd(shown(g['rar']) - shown(o['rar']))})."
+        chip = f"▲ #{o['rank']} → #{g['rank']}" if o["rank"] > g["rank"] else f"#{g['rank']}"
+        moves.append((g["rank"], f"<div class='move'><span class='chip up'>{chip}</span><div><b>{g['name']}</b>"
+                                 f"<div class='sub'>{' · '.join(bits)}</div>"
+                                 + (f"<div class='why'>{why}</div>" if why else "") + "</div></div>"))
+    html += [m for _, m in sorted(moves)[:3]]
+    for k in ("Revenue at risk", "Impacted ARR"):
+        v, ov = b["kpi"].get(k, 0), a["kpi"].get(k, 0)
+        chip = delta_chip(k, ov, v)
+        if not chip:
+            continue
+        html.append(f"<div class='row'><span class='k' title='{KPI_HELP[k]}'>{k} <span class='q'>?</span></span>"
+                    f"<span class='v'>{usd(ov)} → {usd(v)} {chip}</span></div>")
     return "".join(html) + "</div>"
 
 
@@ -675,7 +939,7 @@ if S.page == "Overview" and res is not None:
     n_acc = res.account_gap["account_id"].nunique() if not res.account_gap.empty else 0
     k[2].metric("Accounts", f"{n_acc} of {len(acc_f)}", help="Accounts affected by at least one product gap.")
     k[3].metric("Open gaps", int((~ranked["status"].isin(["Released", "Not planned"])).sum()) if not ranked.empty else 0)
-    b = st.columns(4)
+    b = k
     b[0].button("View gaps by revenue at risk", key="kv0", icon=":material/arrow_forward:", on_click=go, args=("Product gaps", None, None, "High impact"), width="stretch")
     b[1].button("View gaps by impacted ARR", key="kv1", icon=":material/arrow_forward:", on_click=go, args=("Product gaps", None, None, "All"), width="stretch")
     b[2].button("View affected accounts", key="kv2", icon=":material/arrow_forward:", on_click=go, args=("Accounts", None, None, "Affected"), width="stretch")
@@ -694,7 +958,7 @@ if S.page == "Overview" and res is not None:
       <div><div class="st">SHAPE</div><div class="ob">Priorities</div><div class="n">{n_shape}</div></div>
       <div><div class="st">ECHO BACK</div><div class="ob">Updates</div><div class="n">{done}/{len(need)}</div></div></div>""",
                 unsafe_allow_html=True)
-    lb = st.columns(4)
+    lb = st.container(key="loopbtns").columns(4)
     lb[0].button("Open signals", key="l0", icon=":material/arrow_forward:", on_click=go, args=("Product gaps", None, None, "Signals"), width="stretch")
     lb[1].button("Open gaps in review", key="l1", icon=":material/arrow_forward:", on_click=go, args=("Product gaps", None, None, "Review"), width="stretch")
     lb[2].button("Open priorities", key="l2", icon=":material/arrow_forward:", on_click=go, args=("Product gaps", None, None, "Planned"), width="stretch")
@@ -902,23 +1166,24 @@ elif S.page == "Product gaps" and res is not None:
                                    "Points": [g[f"c_{k}"] for k in COMPONENTS]})
                 st.dataframe(bd, hide_index=True, width="stretch")
             st.markdown("#### Impact")
-            m = st.columns(5)
-            m[0].metric("Accounts affected", int(g["affected_accounts"]))
-            m[1].metric("Signals", int(g["mentions"]))
-            m[2].metric("Votes", f"{int(g['votes_in_crm'])} logged", f"{int(g['pending_votes'])} suggested by Echo",
-                        delta_color="off")
-            m[3].metric("Strategic accounts", int(g["strategic_accounts"]))
-            m[4].metric("Upcoming renewals", int(g["renewing_90d"]), help="Renewal or go-live within 90 days")
-            m2 = st.columns(5)
-            m2[0].metric("Total impacted ARR", usd(g["affected_arr"]))
-            m2[1].metric("Impacted ARR at risk", usd(g["arr_at_risk"]),
-                         help=" · ".join(f"{t}: {usd(g.get('arr_' + t.lower().replace('-', '_'), 0))}" for t in RISK_TYPES) +
-                         ". Module risks count only the module's ARR.")
-            m2[2].metric("Impacted ARR not at risk", usd(g["arr_not_at_risk"]))
-            m2[3].metric("Estimated revenue at risk", usd(g["revenue_at_risk"]),
-                         help="Exposed ARR × risk probability × gap contribution")
-            m2[4].metric("Adoption impact", f"{int(g['adoption_accounts'])} accounts",
-                         help="Declining usage, or the affected module is under 40% active users")
+            with st.container(key="impact"):
+                m = st.columns(5)
+                m[0].metric("Accounts affected", int(g["affected_accounts"]))
+                m[1].metric("Signals", int(g["mentions"]))
+                m[2].metric("Votes", f"{int(g['votes_in_crm'])} logged", f"+{int(g['pending_votes'])} suggested by Echo",
+                            delta_color="off", delta_arrow="off")
+                m[3].metric("Strategic accounts", int(g["strategic_accounts"]))
+                m[4].metric("Upcoming renewals", int(g["renewing_90d"]), help="Renewal or go-live within 90 days")
+                m2 = st.columns(5)
+                m2[0].metric("Total impacted ARR", usd(g["affected_arr"]))
+                m2[1].metric("Impacted ARR at risk", usd(g["arr_at_risk"]),
+                             help=" · ".join(f"{t}: {usd(g.get('arr_' + t.lower().replace('-', '_'), 0))}" for t in RISK_TYPES) +
+                             ". Module risks count only the module's ARR.")
+                m2[2].metric("Impacted ARR not at risk", usd(g["arr_not_at_risk"]))
+                m2[3].metric("Estimated revenue at risk", usd(g["revenue_at_risk"]),
+                             help="Exposed ARR × risk probability × gap contribution")
+                m2[4].metric("Adoption impact", f"{int(g['adoption_accounts'])} accounts",
+                             help="Declining usage, or the affected module is under 40% active users")
             with st.expander("AI brief for Product and CS"):
                 st.caption("A bounded agent with read-only tools looks up the evidence, accounts and roadmap, then drafts a "
                            "brief. Every source and account it cites is checked. A person reviews before anything is shared.")
@@ -1147,11 +1412,13 @@ elif S.page == "Accounts" and res is not None:
         with t1:
             m = st.columns(5)
             m[0].metric("ARR", "—" if a["arr_missing"] else usd(a["arr_usd"]))
-            m[1].metric("Renewal", str(a["renewal_date"]), f"{(a['renewal_date'] - today).days} days", delta_color="off")
+            m[1].metric("Renewal", str(a["renewal_date"]), f"in {(a['renewal_date'] - today).days} days", delta_color="off",
+                        delta_arrow="off")
             m[2].metric("Health", int(a["health_score"]))
             u = S.usage[S.usage["account_id"] == aid]
             m[3].metric("Adoption", f"{int(u[u['active_user_pct_30d'] > 0]['active_user_pct_30d'].mean())}%" if not u.empty else "—",
-                        a["usage_trend"], delta_color="off")
+                        a["usage_trend"], delta_color="off",
+                        delta_arrow={"declining": "down", "growing": "up"}.get(str(a["usage_trend"]), "off"))
             m[4].metric("Product gaps", len(mine))
             st.markdown("#### Active risks")
             ar = S.risks[(S.risks["account_id"] == aid) & (S.risks["status"] == "open")]
@@ -1168,7 +1435,10 @@ elif S.page == "Accounts" and res is not None:
                     rows.append({"Risk scope": r["Scope"], "Risk outcome": r["Outcome"], "Severity": r["Severity"],
                                  "Status": "Suggested by Echo", "Linked gap": r["Linked gap"],
                                  "Evidence": f"“{r['Evidence']}” ({r['Source']})"})
-            st.dataframe(pd.DataFrame(rows) if rows else pd.DataFrame({"": ["No active risks"]}), hide_index=True, width="stretch")
+            if rows:
+                st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+            else:
+                st.caption("No active risks on this account.")
             st.markdown("#### Module adoption (30 days)")
             uu = u[["module", "active_user_pct_30d"]].rename(columns={"module": "Module", "active_user_pct_30d": "Active users %"})
             st.dataframe(uu, hide_index=True, width="stretch", column_config={
@@ -1211,8 +1481,8 @@ elif S.page == "Accounts" and res is not None:
 
 # ================================================================== UPDATES (ECHO BACK)
 elif S.page == "Updates" and res is not None:
-    st.markdown('<div class="hero">Echo Back</div>', unsafe_allow_html=True)
-    st.markdown("<span class='small'>Keep customers informed as Product decisions move forward.</span>", unsafe_allow_html=True)
+    st.markdown("<span class='small'><b>Echo back:</b> tell every affected customer what Product decided, and why.</span>",
+                unsafe_allow_html=True)
     up = res.updates
     need = up[up["Status"] != "Pending"] if not up.empty else up
     rate = (need["Status"] == "Echoed back").mean() if not need.empty else 0
@@ -1248,13 +1518,66 @@ elif S.page == "Updates" and res is not None:
         else:
             st.caption("Select a row to review, edit or copy the update.")
 
+# ================================================================== HOW ECHO WORKS
+elif S.page == "How Echo works":
+    st.markdown("### How Echo works")
+    st.markdown('<div class="how-sub">Hear beyond the noise. See the pattern. Shape what\'s next.</div>', unsafe_allow_html=True)
+    steps = [("HEAR", "#9B91FF", "#16142E", "Reads calls, tickets, product feedback and email. AI pulls out each request with a "
+              "verified customer quote.", "AI"),
+             ("SEE", "#B7AFFF", "#16142E", "Groups requests into product gaps and matches them to existing feedback records. "
+              "A person confirms each merge.", "AI + people"),
+             ("SHAPE", "#16142E", "#16142E", "Ranks gaps by revenue at risk, impacted ARR and account breadth. Business rules "
+              "do the math, not AI.", "Rules"),
+             ("ECHO BACK", "#FF7A59", "#C2462A", "When Product decides, the CSM tells every affected customer what happened "
+              "and why.", "People")]
+    st.markdown('<div class="how">' + "".join(
+        f'<div style="border-top-color:{c}"><div class="st" style="color:{lc}">{n}</div><div class="tx">{t}</div>'
+        f'<div class="who">{w}</div></div>' for n, c, lc, t, w in steps) + '</div>'
+        '<div class="how-line"><b>AI reads. Rules count. People decide.</b>'
+        '<span>Scoring weights, architecture and assumptions are in Admin.</span></div>', unsafe_allow_html=True)
+    st.button("Open Admin", icon=":material/settings:", on_click=nav_to, args=("Admin",))
+
 # ================================================================== ADMIN
 elif S.page == "Admin":
-    st.button("← Back", on_click=go, args=("Overview",))
     st.markdown("### Admin")
-    tabs = st.tabs(["Sources", "Runs", "Mapping", "Scoring", "Users", "Errors", "Audit", "Evals", "Architecture", "Assumptions"])
+    ADMIN_HELP = {
+        "Sources": "Where the data comes from: calls, tickets, product feedback, email, CRM and usage. In V1, mock "
+                   "files stand in for the connectors. Edit or upload records here, then press Run analysis.",
+        "Runs": "Every analysis run: how many records it read, what it found, how long it took and what it cost.",
+        "Mapping": "Records that could not be matched to an account, and accounts with missing ARR. Nothing is dropped "
+                   "silently.",
+        "Scoring": "The weights behind the Resonance Score. Business-owned and easy to change. Preview a change "
+                   "safely in Product gaps → What-if.",
+        "Users": "Who sees what by default: Product, Customer Success, RevOps and Support.",
+        "Errors": "Records the AI could not process. They are isolated, so the rest of the run still completes.",
+        "Audit": "A log of every change people make in Echo: confirmations, merges, decisions and customer updates. "
+                 "Who did what, when and why. Real data: it fills as you act in the app.",
+        "Evals": "How accurate the AI is, measured on this run against 60 records labelled by hand. Run it again "
+                 "whenever the prompt or model changes.",
+        "Architecture": "How the system fits together, from sources to decisions.",
+        "Assumptions": "Every assumption behind the numbers, with its source and how it would be validated.",
+    }
+    ADMIN_SECS = list(ADMIN_HELP)
+    S.setdefault("admin_sec", "Sources")
+
+    def set_admin(sec):
+        S.admin_sec = sec
+
+    a_nav, a_body = st.columns([1, 4.6], gap="medium")
+    with a_nav.container(key="adminnav"):
+        for _sec in ADMIN_SECS:
+            with st.container(key=f"anav_{'on' if S.admin_sec == _sec else 'off'}_{_sec}"):
+                st.button(_sec, key=f"anavbtn_{_sec}", on_click=set_admin, args=(_sec,), width="stretch")
+    _on = ADMIN_SECS.index(S.admin_sec)
+    st.markdown(f"<style>[data-testid='stLayoutWrapper']:has(> [class*='st-key-asec_']:not(.st-key-asec_{_on})), "
+                f"[class*='st-key-asec_']:not(.st-key-asec_{_on}) {{display:none;}}</style>", unsafe_allow_html=True)
+    tabs = []
+    for _i, _sec in enumerate(ADMIN_SECS):
+        _c = a_body.container(key=f"asec_{_i}")
+        _c.markdown(f"#### {_sec}")
+        _c.markdown(f'<div class="admin-help">{ADMIN_HELP[_sec]}</div>', unsafe_allow_html=True)
+        tabs.append(_c)
     with tabs[0]:
-        st.caption("Representative mock files stand in for the connectors. Edit or upload, then press Run analysis.")
         cnt = S.sources["channel"].value_counts()
         st.dataframe(pd.DataFrame([
             ["Customer calls", "Call platform (e.g. Gong)", int(cnt.get("Call transcript", 0))],
@@ -1353,12 +1676,14 @@ elif S.page == "Admin":
     with tabs[2]:
         dq = data_quality_report(S.sources, S.accounts_src)
         st.markdown("**Account mapping and data quality**")
-        st.dataframe(pd.DataFrame(dq) if dq else pd.DataFrame({"": ["All records mapped"]}), hide_index=True, width="stretch")
+        if dq:
+            st.dataframe(pd.DataFrame(dq), hide_index=True, width="stretch")
+        else:
+            st.caption("Every record is mapped to an account.")
         miss = S.accounts_src[S.accounts_src["arr_missing"]]
         if not miss.empty:
             st.warning("Missing ARR: " + ", ".join(miss["account_name"]) + ". Impact shows as incomplete, never as $0.")
     with tabs[3]:
-        st.caption("Resonance Score weights (business-owned). Preview changes safely in Product gaps → What-if.")
         st.dataframe(pd.DataFrame({"Component": list(COMPONENTS.values()),
                                    "Weight": [S.settings["priority_weights"][k] for k in COMPONENTS]}), hide_index=True)
         st.dataframe(pd.DataFrame({"Gap contribution": [CONTRIB_LABEL[k] for k in CONTRIBUTIONS],
@@ -1370,15 +1695,21 @@ elif S.page == "Admin":
             ["RevOps", "Runs, data quality, scoring, adoption, errors"],
             ["Support", "Read-only: gap linked to a ticket, other customers, current decision"]],
             columns=["Role", "Default view"]), hide_index=True, width="stretch")
-        st.caption("Prototype: switch role in the header. Production: SSO and role-based access.")
+        st.caption("Prototype: choose a role on the entry screen or switch it from the profile card. "
+                   "Production: single sign-on and role-based access.")
     with tabs[5]:
         flagged = [r for r in (res.records if res else []) if r.get("status") in ("quarantined", "needs_review")]
-        st.dataframe(pd.DataFrame([{"Record": r["source_id"], "Status": r["status"], "Problem": "; ".join(r.get("problems", []))}
-                                   for r in flagged]) if flagged else pd.DataFrame({"": ["No failed records"]}),
-                     hide_index=True, width="stretch")
-        st.caption("Failed records are isolated and never silently removed: the rest of the run completes.")
+        if flagged:
+            st.dataframe(pd.DataFrame([{"Record": r["source_id"], "Status": r["status"],
+                                        "Problem": "; ".join(r.get("problems", []))} for r in flagged]),
+                         hide_index=True, width="stretch")
+        else:
+            st.caption("No failed records in this run.")
     with tabs[6]:
-        st.dataframe(pd.DataFrame(S.audit) if S.audit else pd.DataFrame({"": ["No actions yet"]}), hide_index=True, width="stretch")
+        if S.audit:
+            st.dataframe(pd.DataFrame(S.audit), hide_index=True, width="stretch")
+        else:
+            st.caption("No actions yet. Confirm a gap, record a decision or send a customer update, and it appears here.")
     with tabs[7]:
         if res is not None:
             evr = evaluate(res.records, res.findings, S.labels)
@@ -1393,7 +1724,6 @@ elif S.page == "Admin":
             q2[2].metric("Grounded-evidence rate", "100%", help="Every displayed quote was verified verbatim against its source")
             approved = len(S.overrides["approved_votes"])
             q2[3].metric("Vote validation rate", f"{approved / (approved + len(res.suggested_votes)):.0%}" if approved + len(res.suggested_votes) else "—")
-            st.caption("Measured against a hand-labeled evaluation set (data/labels.csv). Re-run whenever prompts or models change.")
             if evr["misclassified"]:
                 st.dataframe(pd.DataFrame(evr["misclassified"]), hide_index=True, width="stretch")
     with tabs[8]:
