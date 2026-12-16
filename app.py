@@ -84,6 +84,31 @@ code, .mono {font-family: 'Geist Mono', monospace !important; font-weight: 500;}
 .loop .st {font-family:'Funnel Display',sans-serif; font-weight:700; font-size:0.95rem; letter-spacing:0.06em; color:#6D5EF5;}
 .loop > div:last-child .st {color:#E8603F;}
 .loop .ob {font-size:0.8rem; color:#5F5E66;} .loop .n {font-size:1.5rem; font-weight:600; color:#1F1F24;}
+/* primary navigation: underline tabs */
+.st-key-navwrap [role="radiogroup"] {border-bottom:1px solid #E2E0EC; gap:2px;}
+.st-key-navwrap button {background:transparent !important; border:none !important; border-radius:0 !important;
+  border-bottom:3px solid transparent !important; color:#5F5E66 !important; padding:8px 14px 9px 14px !important;
+  box-shadow:none !important; margin-bottom:-1px;}
+.st-key-navwrap button:hover {color:#16142E !important; border-bottom-color:#D9D5FF !important;}
+.st-key-navwrap button[data-selected="true"] {color:#16142E !important; border-bottom-color:#6D5EF5 !important;}
+.st-key-navwrap button[data-selected="true"] p {font-weight:600;}
+/* role switch: "Viewing as" pills */
+.st-key-rolewrap [role="radiogroup"] {justify-content:flex-end; align-items:center;}
+.st-key-rolewrap [role="radiogroup"]::before {content:"VIEWING AS"; font-size:0.68rem; letter-spacing:0.09em;
+  color:#8A8894; font-weight:600; margin-right:8px;}
+.st-key-rolewrap button {border-radius:999px !important; border:1px solid #E2E0EC !important; background:#FFFFFF !important;
+  color:#45444B !important; margin-left:4px; padding:2px 12px !important;}
+.st-key-rolewrap button[data-selected="true"] {background:#16142E !important; border-color:#16142E !important; color:#FFFFFF !important;}
+.st-key-rolewrap button[data-selected="true"] p::before {content:""; display:inline-block; width:7px; height:7px; border-radius:50%;
+  background:#FF7A59; margin-right:7px; vertical-align:middle;}
+/* KPI accents: money at risk stands apart */
+.st-key-kpis [data-testid="stMetric"] {border-left:4px solid #DCD8FF;}
+.st-key-kpis [data-testid="stColumn"]:first-child [data-testid="stMetric"] {border-left:4px solid #A32D2D;}
+.st-key-kpis [data-testid="stColumn"]:first-child [data-testid="stMetricValue"] {color:#8B1E1E;}
+/* Echo Loop stage colors */
+.loop > div {border-top:3px solid #9B91FF;} .loop > div:nth-child(2) {border-top-color:#B7AFFF;}
+.loop > div:nth-child(3) {border-top-color:#6D5EF5;} .loop > div:nth-child(4) {border-top-color:#FF7A59;}
+.loop .n {font-family:'Funnel Display',sans-serif; font-weight:700; font-size:1.7rem !important;}
 .changed {animation: glow 2.4s ease-out 1; border-radius:10px;}
 @keyframes glow {0% {background:#EEEDFE;} 100% {background:transparent;}}
 .converge {position:relative; height:70px; margin:6px 0;}
@@ -363,15 +388,20 @@ def on_nav():
 st.markdown('<div class="band"><span class="brand"><svg width="40" height="40" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M7.7 16.4 A18 18 0 0 1 31.6 7.7" stroke="#9B91FF" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M38.7 13.7 A18 18 0 0 1 34.3 38.7" stroke="#B7AFFF" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M25.6 41.9 A18 18 0 0 1 6.1 25.6" stroke="#FFFFFF" stroke-width="5.4" fill="none" stroke-linecap="round"/><circle cx="24" cy="24" r="6" fill="#FF7A59"/></svg><span class="wordmark">Echo</span></span>'
             '<span class="tagline">Hear beyond the noise. See the pattern. Shape what\'s next.</span></div>',
             unsafe_allow_html=True)
-h1, h3, h4 = st.columns([4.6, 3.0, 0.45])
-h1.segmented_control("Navigation", PAGES, key="nav_sel", label_visibility="collapsed", on_change=on_nav)
-S.role = h3.segmented_control("Role", ROLES, key="role_sel", label_visibility="collapsed") or S.role
-h4.button("⚙", help="Admin", key="admin_btn", on_click=go, args=("Admin",))
+NAV_ICON = {"Overview": ":material/dashboard:", "Product gaps": ":material/layers:",
+            "Accounts": ":material/apartment:", "Updates": ":material/campaign:"}
+h1, h3, h4 = st.columns([4.3, 3.4, 0.95], vertical_alignment="center")
+h1.container(key="navwrap").segmented_control(
+    "Navigation", PAGES, key="nav_sel", label_visibility="collapsed", on_change=on_nav,
+    format_func=lambda p: f"{NAV_ICON.get(p, '')} {p}")
+S.role = h3.container(key="rolewrap").segmented_control("Role", ROLES, key="role_sel",
+                                                        label_visibility="collapsed") or S.role
+h4.button("Admin", icon=":material/settings:", key="admin_btn", on_click=go, args=("Admin",), width="stretch")
 
 if S.ai is None:
     st.info(f"No saved AI run found. Run the analysis to process {len(S.sources)} signals "
             "(needs an API key under Admin → Sources).")
-    if st.button("Run analysis", type="primary"):
+    if st.button("Run analysis", type="primary", icon=":material/play_arrow:"):
         if run_analysis(first=True):
             save_ws()
             st.rerun()
@@ -395,7 +425,8 @@ if res_all is not None and S.page != "Admin":
     f["range"] = since
     n_new = pc["new"] + pc["removed"]
     label = f"Run analysis · {n_new} new" if n_new else ("Run analysis · CRM edited" if pc["accounts"] else "Run analysis")
-    if c5.button(label, type="primary" if (n_new or pc["accounts"]) else "secondary", width="stretch", key="run_btn"):
+    if c5.button(label, type="primary" if (n_new or pc["accounts"]) else "secondary", width="stretch", key="run_btn",
+                 icon=":material/play_arrow:"):
         if run_analysis():
             save_ws()
             go("Overview")
@@ -514,7 +545,7 @@ def edit_account():
 
 # ================================================================== OVERVIEW
 if S.page == "Overview" and res is not None:
-    with st.expander("Change an input and rerun"):
+    with st.expander("Change an input and rerun", icon=":material/edit:"):
         st.caption("Add a customer signal or change CRM data, then press Run analysis. New signals are read by Claude live; "
                    "CRM changes recalculate the impact. More options in ⚙ Admin → Sources.")
         ci1, ci2 = st.columns(2)
@@ -547,7 +578,7 @@ if S.page == "Overview" and res is not None:
                          f"{(lambda n: f'{n} pattern' + ('' if n == 1 else 's'))(last.get('patterns_updated', 0) + last.get('patterns_created', 0))} updated", "ok"),
                     unsafe_allow_html=True)
 
-    k = st.columns(4)
+    k = st.container(key="kpis").columns(4)
     k[0].metric("Revenue at risk", usd(res.portfolio_revenue_at_risk),
                 help="Estimate: exposed ARR × risk probability × how much the gap drives the risk. Each account once.")
     k[1].metric("Impacted ARR", usd(res.portfolio_affected_arr), help="ARR of unique accounts affected by any gap.")
@@ -555,10 +586,10 @@ if S.page == "Overview" and res is not None:
     k[2].metric("Accounts", f"{n_acc} of {len(acc_f)}", help="Accounts affected by at least one product gap.")
     k[3].metric("Open gaps", int((~ranked["status"].isin(["Released", "Not planned"])).sum()) if not ranked.empty else 0)
     b = st.columns(4)
-    b[0].button("View gaps by revenue at risk", key="kv0", on_click=go, args=("Product gaps", None, None, "High impact"), width="stretch")
-    b[1].button("View gaps by impacted ARR", key="kv1", on_click=go, args=("Product gaps", None, None, "All"), width="stretch")
-    b[2].button("View affected accounts", key="kv2", on_click=go, args=("Accounts", None, None, "Affected"), width="stretch")
-    b[3].button("View open gaps", key="kv3", on_click=go, args=("Product gaps", None, None, "All"), width="stretch")
+    b[0].button("View gaps by revenue at risk", key="kv0", icon=":material/arrow_forward:", on_click=go, args=("Product gaps", None, None, "High impact"), width="stretch")
+    b[1].button("View gaps by impacted ARR", key="kv1", icon=":material/arrow_forward:", on_click=go, args=("Product gaps", None, None, "All"), width="stretch")
+    b[2].button("View affected accounts", key="kv2", icon=":material/arrow_forward:", on_click=go, args=("Accounts", None, None, "Affected"), width="stretch")
+    b[3].button("View open gaps", key="kv3", icon=":material/arrow_forward:", on_click=go, args=("Product gaps", None, None, "All"), width="stretch")
 
     # Echo Loop
     n_sig = len(res.findings)
@@ -574,10 +605,10 @@ if S.page == "Overview" and res is not None:
       <div><div class="st">ECHO BACK</div><div class="ob">Updates</div><div class="n">{done}/{len(need)}</div></div></div>""",
                 unsafe_allow_html=True)
     lb = st.columns(4)
-    lb[0].button("Open signals", key="l0", on_click=go, args=("Product gaps", None, None, "Signals"), width="stretch")
-    lb[1].button("Open gaps in review", key="l1", on_click=go, args=("Product gaps", None, None, "Review"), width="stretch")
-    lb[2].button("Open priorities", key="l2", on_click=go, args=("Product gaps", None, None, "Planned"), width="stretch")
-    lb[3].button("Open updates", key="l3", on_click=go, args=("Updates", None, None, "Draft ready"), width="stretch")
+    lb[0].button("Open signals", key="l0", icon=":material/arrow_forward:", on_click=go, args=("Product gaps", None, None, "Signals"), width="stretch")
+    lb[1].button("Open gaps in review", key="l1", icon=":material/arrow_forward:", on_click=go, args=("Product gaps", None, None, "Review"), width="stretch")
+    lb[2].button("Open priorities", key="l2", icon=":material/arrow_forward:", on_click=go, args=("Product gaps", None, None, "Planned"), width="stretch")
+    lb[3].button("Open updates", key="l3", icon=":material/arrow_forward:", on_click=go, args=("Updates", None, None, "Draft ready"), width="stretch")
 
     # Insights
     if not ranked.empty:
