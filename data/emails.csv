@@ -1,0 +1,17 @@
+email_id,account_id,date,from,subject,body
+EM-401,A01,2026-12-09,priya.shah@northwind.example,Scheduling before renewal,"Hi Dana, following up on our call. Built-in shift scheduling is now a requirement from our COO. If it isn't on the roadmap, we'll have to reconsider our setup at renewal. Can you share a timeline?"
+EM-402,A01,2026-11-02,priya.shah@northwind.example,Re: weekly rotas,Attaching the spreadsheet we rebuild every week because the rota can't live in Bob.
+EM-403,A12,2026-12-11,helen.brooks@summit.example,Payroll decision,Following our call: native payroll for the Netherlands is the deciding factor for us before our January renewal.
+EM-404,A04,2026-11-19,ops@cedarco.example,Approvals on the go,Our store managers miss time-off requests because they're never at a desk. Can they approve from Slack?
+EM-405,A11,2026-11-21,lead@quantix.example,Bob AI in Teams,Our engineers live in Teams. Could Bob AI work there with each person's own access level?
+EM-406,A06,2026-12-10,lukas.becker@tidewater.example,Payroll Hub,"Maya, if we still can't run German payroll in Bob by Q2, finance wants to drop Payroll Hub and keep only Core HR in Bob. I'd rather avoid that, but they need a decision."
+EM-407,A15,2026-12-12,office@juniperdental.example,Re: Undo an import?,"Thanks for the reply. So there's really no rollback for imports? We'll keep fixing them manually, just flagging it."
+EM-408,A11,2026-12-04,lead@quantix.example,Thank you,Just wanted to say the new onboarding flow is great. The team loves it.
+EM-409,A02,2026-12-01,mark.ellis@brightpath.example,QBR scheduling,Can we move our QBR to the second week of January?
+EM-410,A08,2026-11-11,hr@greenleaf.example,Scheduling shifts,Is there any way to schedule our packing-line shifts with Bob? We use Deputy for rotas today.
+EM-411,A19,2026-12-02,people@halcyon.example,Renewal paperwork,"Hi Dana, procurement will send the renewal paperwork next week. Please send over the updated order form."
+EM-412,A20,2026-11-26,hrops@meridianbio.example,Entities,We're adding a second legal entity in Boston with two lab sites. Can Bob hold both employers with their own sites?
+EM-413,A03,2026-11-08,people@lumen.example,Claude and Bob,Our analysts use Claude. Is there a way to ask questions about our Bob data from there?
+EM-414,A01,2026-12-09,priya.shah@northwind.example,Scheduling before renewal,"Hi Dana, following up on our call. Built-in shift scheduling is now a requirement from our COO. If it isn't on the roadmap, we'll have to reconsider our setup at renewal. Can you share a timeline?"
+EM-416,A27,2026-11-06,hr@bluefin.example,Approvals in Teams,Can our store managers approve time off directly in Microsoft Teams?
+EM-417,A22,2026-06-24,people@larkspur.example,Holiday cover for approvals,When our editor-in-chief is away nobody can approve leave for her team. Can approvals be delegated?

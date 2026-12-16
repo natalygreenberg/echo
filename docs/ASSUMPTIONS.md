@@ -1,0 +1,25 @@
+# Assumptions log
+
+Every assumption, where it comes from, and how it would be validated. Shown in the app under **How it works → Assumptions**.
+
+| # | Assumption | Source | How to validate |
+|---|---|---|---|
+| 1 | Product feedback already lives in the CRM as one **record** per customer need, with one **vote** per account (use case, business impact). echo builds on it rather than replacing it. | Validated with a CS practitioner; common CRM pattern | Review the record and vote objects with RevOps |
+| 2 | A record shows affected ARR and ARR at risk vs not at risk; open risks are logged per account as **churn** or **downsell**, plus churn requests. | Validated with a CS practitioner | Confirm field names and owners with RevOps |
+| 3 | Votes are logged by hand and unevenly, so **vote counts reflect who logs, not who's at risk**. | Validated with a CS practitioner; the brief ("dependency on individual CSMs") | Pilot: compare drafted votes vs logged votes per CSM |
+| 4 | CSMs often can't tell a customer what happened to a request. A status of "not planned" is still a useful answer. | Validated with a CS practitioner | Pilot: time from first signal to a status the CSM can share |
+| 5 | Inputs in production: calls (recordings and transcripts), ticketing (e.g. Zendesk), CRM product feedback, email, product usage in the data warehouse. | The brief; public HiBob talks; CS practitioner | Data access review in phase 0 |
+| 6 | Risk records have a **scope** (account or module), an **outcome** (renewal, go-live, adoption, expansion), a severity and a status; an account can have several. **Churn** = account-scope risk or the customer said they may leave; **Downsell** = module-scope risk on the gap's module; **Contraction** = the customer said they'd drop a module or seats, not yet in the CRM; **Go-live** = the gap blocks an account still implementing. Each account counts once, at its most severe type. | Validated with a CS practitioner; the brief separates CDD and contraction | Align with the official definitions owned by RevOps / Finance |
+| 7 | **Impacted ARR** = gross ARR of unique affected accounts. **Impacted ARR at risk** = exposed ARR tied to an active risk (module risks expose only the module's ARR). **Not at risk** = the difference. **Revenue at risk** = exposed ARR × risk probability × gap contribution (primary driver 1.0, material 0.6, supporting 0.3, mention 0.1). | Follows the CRM convention (#2) | Backtest on last year's churned and downsold accounts |
+| 8 | Risk weights (severity, timing to renewal or go-live, health, usage, CRM risk) are business-owned and editable in the app. The values are a starting point. | Mine | Calibrate with CS leadership; backtest |
+| 9 | Module ARR is derived from module list-price shares (Core HR 35%, Payroll 20%, Time & Attendance 15%...). When module ARR is unknown, a contraction exposes 35% of the account's ARR. | Mine | Replace with module-level ARR from billing |
+| 10 | Engineering effort comes from R&D in sprints (≤1 sprint, 2-3 sprints, 1 quarter, 2+ quarters), not from AI; it powers "revenue at risk per sprint". | Product practice | Agree on the sizing scale with Product |
+| 11 | Mock ARR = headcount × price per employee per month × 12, in line with public estimates (~$50K average ARR per customer; $6–$14 PEPM depending on size). The sample is skewed to Mid-Market and Enterprise, where product gaps cost the most. | Public estimates (Sacra, Vendr) | N/A in production: ARR comes from the CRM |
+| 12 | All companies, people and conversations are fictional. **The gaps are illustrative and are not claims about Bob's capabilities or roadmap.** "Available" capabilities in the catalog are taken from public sources so enablement routing is realistic. | Mine | N/A |
+| 13 | "Today" is fixed at 2026-12-14 so renewal math is reproducible. | Mine | N/A |
+| 14 | In production, personal data is redacted before any text reaches a model; the pipeline has read-only access to sources and writes only to its own outputs after a person approves. | Security practice | Security and legal review in phase 0 |
+| 15 | Nothing is written to the CRM or shared with a customer without a person approving it. | Product decision | Track approval and override rates |
+| 16 | Accounts per CSM vary by segment and engagement model, so V1 does not depend on book size; CS views filter by account owner. | Validated with a CS practitioner | Confirm coverage model per segment |
+| 17 | Business impact on drafted votes uses Must have / Should have / Nice to have. | Standard MoSCoW | Map to the CRM's own picklist values |
+| 18 | Customer updates (Echo Back) are tracked per Product gap × account. A decision of Not planned also creates an update: a clear answer helps the CSM manage expectations. | Validated with a CS practitioner | Pilot: Echo-back rate and time from decision to customer update |
+| 19 | Embeddings are not used in V1: at ~60 signals the model sees every finding at once. At scale, embeddings pre-select candidate matches before the model confirms. | Mine | Revisit above ~1,000 signals per run |

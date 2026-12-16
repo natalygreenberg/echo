@@ -1,0 +1,7 @@
+source_id,channel,account_id,date,text
+CALL-110,Call transcript,A19,2026-12-08,"Dana: How's the board reporting going?
+Rachel: Our board wants one view every month: overtime hours next to payroll cost, by site. Bob has both, but we can't put attendance and payroll fields in the same report. So someone exports both to Excel and joins them by hand.
+Dana: How long does that take?
+Rachel: About two days a month, and the numbers never quite match."
+TCK-2013,Support ticket,A05,2026-12-04,"Report with attendance and payroll fields. I'm trying to build a report with attendance hours and payroll cost per department, but I can't add fields from both modules to the same report. Is this a bug?"
+EM-415,Email,A29,2026-12-11,"Overtime vs payroll cost. Hi Dana, our CFO asks every month for overtime hours next to payroll cost. We still can't combine attendance and payroll data in one report, so finance rebuilds it in Excel."

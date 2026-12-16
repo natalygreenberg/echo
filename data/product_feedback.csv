@@ -1,0 +1,15 @@
+feedback_id,account_id,date,submitted_by,title,details
+FB-301,A17,2026-12-03,Studio Manager,Undo for bulk imports,"Please add an undo or rollback for bulk imports, with a preview of what will change."
+FB-302,A08,2026-10-25,HR Generalist,Import history,Would love an import history with a revert button someday.
+FB-303,A07,2026-12-10,Office Manager,UNDO IMPORT PLEASE,Still no way to undo a bulk import. Please prioritize this.
+FB-304,A13,2026-11-09,Operations Manager,Payroll in Germany,It would be nice to run German payroll inside Bob one day instead of through our provider.
+FB-305,A20,2026-11-17,Lab Operations Lead,Lab shift planning,Our lab technicians work rotating shifts and we can't take the lab sites live on Bob until the rota lives next to time tracking. Today we plan shifts in a weekly spreadsheet.
+FB-306,A02,2026-11-15,People Systems Manager,Custom apps on Bob data,We'd like to build lightweight internal tools on our Bob data without exporting it. We manage with exports for now.
+FB-307,A06,2026-10-08,IT Business Partner,Teams and AI,"We're a Microsoft shop. We want employees to ask Bob AI questions in Teams with their own permissions, not only admins."
+FB-308,A09,2026-11-30,Talent Acquisition Partner,Sort by AI score,Please let us sort and filter candidates by the AI match score so we can screen faster.
+FB-309,A10,2026-11-28,HR Manager,Custom fields on profiles,We need to add a 'bar admission number' field to employee profiles but there's no way to add our own fields.
+FB-310,A18,2026-11-17,HR Admin,Safer bulk updates,A rollback option for bulk imports would make me much less nervous about using them.
+FB-311,A23,2026-11-30,Finance Business Partner,Cross-module reporting,Let us combine Time & Attendance and Payroll data in one custom report. Today we export both and join them in a spreadsheet every month.
+FB-312,A28,2026-08-19,Office Manager,Delegate approvals,Let managers hand over approvals to someone else while they're on holiday.
+FB-313,A23,2026-10-28,Head of Reward,Multi-currency pay bands,Pay bands need to support several currencies. We maintain a separate band sheet for each country.
+FB-314,A30,2026-11-20,People Ops,Matrix org,"Support dotted-line managers in the org chart, we run a matrix organization."

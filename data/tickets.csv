@@ -1,0 +1,19 @@
+ticket_id,account_id,date,subject,description,priority
+TCK-2001,A15,2026-11-24,Undo an import?,We uploaded a bulk import with the wrong department codes for 9 people. Is there a way to roll back an import instead of fixing each profile?,Low
+TCK-2002,A03,2026-11-22,Import stopped halfway,"Our bulk import of 1,200 rows stopped at row 214 with an error and the rest wasn't processed. We need it to finish.",High
+TCK-2003,A16,2026-12-07,Reverting a bulk update,After a bulk upload I realised the job titles column was shifted. I need to restore the previous values for about 40 drivers.,Medium
+TCK-2004,A10,2026-10-02,Bulk import mistake,Is there any way to revert a bulk import? We overwrote manager fields for 30 employees.,Low
+TCK-2005,A07,2026-11-14,Undo bulk import again,Following up: we made another mistake in a bulk import and again had to fix each profile manually.,Medium
+TCK-2006,A07,2026-12-01,Mobile login loop,"Since the latest app update, some employees get stuck in a login loop on the mobile app.",High
+TCK-2007,A05,2026-12-05,Payroll for Germany,"We still export every change to our German payroll provider and reconcile by hand. If this isn't solved by Q2, finance wants to stop paying for Payroll Hub and handle payroll fully outside Bob.",High
+TCK-2008,A09,2026-11-03,Duplicate approval emails,Approval reminder emails are being sent twice to managers since 30 Oct.,Medium
+TCK-2009,A16,2026-11-19,Driver rotas,Our dispatch team schedules drivers' shifts in a spreadsheet. A simple rota inside Bob would help a lot.,Low
+TCK-2010,A18,2026-11-28,Roll back import,Can an admin undo the last bulk import? We loaded seasonal staff with the wrong start dates.,Low
+TCK-2011,A13,2026-12-09,Revert bulk changes,We need a way to revert a bulk upload. Fixing records one at a time is not realistic.,Medium
+TCK-2012,A18,2026-12-08,Lohnabrechnung,Wir übertragen jeden Monat alle Änderungen manuell an unseren Lohnabrechnungsanbieter. Eine deutsche Lohnabrechnung direkt in Bob würde uns viel Zeit sparen.,Low
+TCK-2014,A28,2026-11-25,Limited reports,Reports feel a bit limited sometimes.,Low
+TCK-2015,A99,2026-12-02,Access,We need help changing who can see salary data in reports.,Medium
+TCK-2016,A21,2026-08-05,Delegate approvals,Our managers can't delegate approvals while they're away. Requests sit for a week.,Medium
+TCK-2017,A22,2026-07-11,Approver on leave,Is there a way to set a backup approver when a manager is on leave?,Low
+TCK-2018,A26,2026-11-18,Dotted-line managers,"Our drivers report to a depot lead and a regional manager. We need both in Bob, not just one manager.",Medium
+TCK-2019,A21,2026-10-09,Second manager,Can an employee have a secondary (dotted-line) manager for reviews?,Low

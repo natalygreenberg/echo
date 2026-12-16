@@ -1,0 +1,8 @@
+risk_id,account_id,scope,module,outcome,severity,status,created,note
+RSK-501,A01,account,,renewal,high,open,2026-11-21,Evaluating HR suites with built-in scheduling
+RSK-502,A12,account,,renewal,high,open,2026-12-04,Evaluating a vendor with native Dutch payroll
+RSK-503,A03,account,,renewal,medium,open,2026-11-10,Champion left; usage declining
+RSK-504,A14,account,,renewal,high,open,2026-11-28,Peak season; rota outside Bob
+RSK-505,A05,module,Payroll,renewal,medium,open,2026-12-06,May drop Payroll Hub
+RSK-506,A06,module,Payroll,renewal,high,open,2026-12-10,Finance wants to drop Payroll Hub
+RSK-507,A25,account,,renewal,medium,open,2026-12-01,HR stack review before renewal

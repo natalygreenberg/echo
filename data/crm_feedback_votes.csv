@@ -1,0 +1,16 @@
+record_id,account_id,date,use_case,business_impact
+PFR-1042,A07,2026-11-06,Fix a wrong import,Should have
+PFR-1042,A10,2026-10-03,Revert manager field changes,Should have
+PFR-1042,A15,2026-11-25,Roll back department codes,Nice to have
+PFR-1042,A16,2026-12-08,Restore job titles,Should have
+PFR-1042,A17,2026-12-04,Undo bulk import,Nice to have
+PFR-1042,A18,2026-11-29,Undo import,Nice to have
+PFR-1042,A13,2026-12-10,Revert bulk upload,Should have
+PFR-0988,A13,2026-11-10,German payroll,Nice to have
+PFR-0988,A06,2026-11-13,Run German payroll in Bob,Must have
+PFR-1107,A14,2026-11-27,Hotel shift rotas,Must have
+PFR-1120,A06,2026-10-09,Bob AI in Teams,Should have
+PFR-1131,A23,2026-10-29,Combine T&A and payroll in one report,Should have
+PFR-1150,A21,2026-08-06,Backup approver,Should have
+PFR-1150,A22,2026-07-12,Delegate approvals on leave,Nice to have
+PFR-1150,A28,2026-08-20,Holiday approval cover,Nice to have

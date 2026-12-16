@@ -1,0 +1,211 @@
+account_id,module,active_user_pct_30d
+A01,Core HR,92
+A01,Time Off,70
+A01,Time & Attendance,31
+A01,Payroll,64
+A01,Hiring,40
+A01,Performance,41
+A01,Analytics,45
+A02,Core HR,95
+A02,Time Off,85
+A02,Time & Attendance,60
+A02,Payroll,70
+A02,Hiring,72
+A02,Performance,66
+A02,Analytics,58
+A03,Core HR,88
+A03,Time Off,64
+A03,Time & Attendance,0
+A03,Payroll,52
+A03,Hiring,35
+A03,Performance,30
+A03,Analytics,33
+A04,Core HR,96
+A04,Time Off,88
+A04,Time & Attendance,37
+A04,Payroll,0
+A04,Hiring,55
+A04,Performance,52
+A04,Analytics,61
+A05,Core HR,85
+A05,Time Off,52
+A05,Time & Attendance,20
+A05,Payroll,28
+A05,Hiring,30
+A05,Performance,28
+A05,Analytics,35
+A06,Core HR,94
+A06,Time Off,80
+A06,Time & Attendance,58
+A06,Payroll,33
+A06,Hiring,45
+A06,Performance,60
+A06,Analytics,49
+A07,Core HR,80
+A07,Time Off,75
+A07,Time & Attendance,0
+A07,Payroll,0
+A07,Hiring,20
+A07,Performance,0
+A07,Analytics,30
+A08,Core HR,97
+A08,Time Off,90
+A08,Time & Attendance,45
+A08,Payroll,0
+A08,Hiring,40
+A08,Performance,40
+A08,Analytics,62
+A09,Core HR,90
+A09,Time Off,61
+A09,Time & Attendance,30
+A09,Payroll,50
+A09,Hiring,52
+A09,Performance,45
+A09,Analytics,39
+A10,Core HR,86
+A10,Time Off,82
+A10,Time & Attendance,0
+A10,Payroll,0
+A10,Hiring,15
+A10,Performance,20
+A10,Analytics,25
+A11,Core HR,98
+A11,Time Off,92
+A11,Time & Attendance,55
+A11,Payroll,70
+A11,Hiring,80
+A11,Performance,74
+A11,Analytics,81
+A12,Core HR,87
+A12,Time Off,66
+A12,Time & Attendance,25
+A12,Payroll,22
+A12,Hiring,38
+A12,Performance,38
+A12,Analytics,33
+A13,Core HR,83
+A13,Time Off,78
+A13,Time & Attendance,30
+A13,Payroll,0
+A13,Hiring,25
+A13,Performance,35
+A13,Analytics,40
+A14,Core HR,84
+A14,Time Off,55
+A14,Time & Attendance,22
+A14,Payroll,31
+A14,Hiring,33
+A14,Performance,25
+A14,Analytics,36
+A15,Core HR,90
+A15,Time Off,84
+A15,Time & Attendance,0
+A15,Payroll,0
+A15,Hiring,10
+A15,Performance,30
+A15,Analytics,52
+A16,Core HR,88
+A16,Time Off,80
+A16,Time & Attendance,35
+A16,Payroll,0
+A16,Hiring,15
+A16,Performance,26
+A16,Analytics,48
+A17,Core HR,93
+A17,Time Off,86
+A17,Time & Attendance,0
+A17,Payroll,0
+A17,Hiring,30
+A17,Performance,45
+A17,Analytics,60
+A18,Core HR,85
+A18,Time Off,77
+A18,Time & Attendance,28
+A18,Payroll,0
+A18,Hiring,20
+A18,Performance,22
+A18,Analytics,44
+A19,Core HR,97
+A19,Time Off,91
+A19,Time & Attendance,70
+A19,Payroll,72
+A19,Hiring,76
+A19,Performance,70
+A19,Analytics,78
+A20,Core HR,94
+A20,Time Off,87
+A20,Time & Attendance,52
+A20,Payroll,58
+A20,Hiring,61
+A20,Performance,63
+A20,Analytics,69
+A21,Core HR,96
+A21,Time Off,89
+A21,Time & Attendance,0
+A21,Payroll,61
+A21,Hiring,58
+A21,Performance,66
+A21,Analytics,70
+A22,Core HR,91
+A22,Time Off,85
+A22,Time & Attendance,0
+A22,Payroll,0
+A22,Hiring,22
+A22,Performance,35
+A22,Analytics,50
+A23,Core HR,95
+A23,Time Off,90
+A23,Time & Attendance,64
+A23,Payroll,40
+A23,Hiring,60
+A23,Performance,68
+A23,Analytics,72
+A24,Core HR,89
+A24,Time Off,83
+A24,Time & Attendance,0
+A24,Payroll,0
+A24,Hiring,18
+A24,Performance,30
+A24,Analytics,41
+A25,Core HR,90
+A25,Time Off,72
+A25,Time & Attendance,40
+A25,Payroll,55
+A25,Hiring,44
+A25,Performance,48
+A25,Analytics,38
+A26,Core HR,92
+A26,Time Off,81
+A26,Time & Attendance,46
+A26,Payroll,0
+A26,Hiring,33
+A26,Performance,40
+A26,Analytics,41
+A27,Core HR,95
+A27,Time Off,86
+A27,Time & Attendance,50
+A27,Payroll,0
+A27,Hiring,47
+A27,Performance,52
+A27,Analytics,55
+A28,Core HR,88
+A28,Time Off,83
+A28,Time & Attendance,0
+A28,Payroll,0
+A28,Hiring,20
+A28,Performance,28
+A28,Analytics,34
+A29,Core HR,97
+A29,Time Off,90
+A29,Time & Attendance,0
+A29,Payroll,66
+A29,Hiring,71
+A29,Performance,69
+A29,Analytics,74
+A30,Core HR,91
+A30,Time Off,84
+A30,Time & Attendance,38
+A30,Payroll,47
+A30,Hiring,42
+A30,Performance,50
+A30,Analytics,46

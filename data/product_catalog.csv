@@ -1,0 +1,12 @@
+capability_id,module,capability,description,status,note
+CAP01,Integrations,Approvals in Slack and Microsoft Teams,Managers can approve time-off and other requests directly in Slack or Microsoft Teams through the Bob apps.,available,
+CAP02,Core HR,Custom employee fields,Admins can add their own custom fields to employee profiles and use them across the platform.,available,
+CAP03,Core HR,Multiple employers and work sites,"Several legal employers can be configured, each with multiple work locations underneath.",available,
+CAP04,Time & Attendance,Shift scheduling via marketplace integrations,"Shift workers sync from Bob to dedicated scheduling tools (e.g. Deputy, Quinyx) for rota planning.",available,
+CAP05,Bob AI,MCP connector,"Bob data can be queried from AI assistants such as Claude through the Bob MCP connector, respecting user permissions (beta).",available,
+CAP06,Payroll,Native US and UK payroll,Bob runs payroll natively for the US and the UK; other countries connect through Payroll Hub to a local provider.,available,
+CAP07,Core HR,Bulk data import,Admins can update many employee records at once by uploading a spreadsheet.,available,
+CAP08,Time Off,Manager approval reminders,Managers get reminders for pending requests by email and in Slack or Teams.,available,
+CAP20,Bob AI,App Studio: build custom AI apps on Bob data,Customers will be able to build their own AI apps and workflows on top of their Bob data.,planned,Planned: Q1 2027
+CAP21,Integrations,User-level (OAuth) AI access in Microsoft Teams,"Bob AI and MCP in Microsoft Teams with each user's own permissions, not only an admin service user.",planned,Planned: H1 2027
+CAP30,Hiring,Auto-ranking candidates by AI match score,Sorting or auto-filtering candidates by AI match score is deliberately not offered: automated decisions about candidates conflict with the EU AI Act. Scores stay transparent and humans decide.,by_design,By design: EU AI Act

@@ -1,0 +1,66 @@
+# All business rules live here. Everything is editable in the app as well.
+
+today: "2026-12-14"          # fixed for reproducible renewal calculations
+
+ai:
+  provider: anthropic         # anthropic | openai
+  extraction_model: claude-haiku-5-5     # cheaper model for per-item extraction
+  consolidation_model: claude-sonnet-5-5 # stronger model for cross-account consolidation
+  openai_extraction_model: gpt-5-mini
+  openai_consolidation_model: gpt-5
+  max_workers: 4
+  agent_model: claude-sonnet-5-5         # Gap Brief agent (tool use)
+  session_ai_call_budget: 120            # cost guard for the public demo
+  prompt_version: v6
+  # list prices, USD per million tokens (input, output), from Anthropic's pricing page, Dec 2026
+  price_per_mtok:
+    claude-haiku-5-5: [0.10, 0.50]
+    claude-sonnet-5-5: [2.00, 10.00]
+
+risk:
+  severity_base:
+    blocker: 0.50
+    workaround: 0.25
+    nice_to_have: 0.10
+  renewal_factor:             # days until renewal -> factor
+    - {max_days: 90, factor: 1.0}
+    - {max_days: 180, factor: 0.7}
+    - {max_days: 100000, factor: 0.4}
+  health_factor:
+    low_below: 50
+    low: 1.3
+    mid: 1.0
+    high_above: 75
+    high: 0.7
+  # explicit commercial signal in the customer's own words (CDD: churn vs contraction)
+  signal_boost:
+    none: 1.0
+    contraction: 1.5
+    churn: 1.5
+  contraction_share: 0.35     # assumed share of ARR at stake when the customer threatens to drop a module / seats
+  # behavioral signal: usage beats words
+  # account-level risk flag the CSM already set in the CRM (not gap-specific, so it raises the weight, not the attribution)
+  crm_risk_factor:          # open risk records: account-level = churn, module-level = downsell, churn requested = asked to leave
+    none: 1.0
+    downsell_risk: 1.15
+    churn_risk: 1.3
+    churn_requested: 1.5
+  adoption_factor: 1.2        # applied when the account's usage is declining or the affected module is under-used
+  low_module_usage_pct: 40
+  max_weight: 1.0
+  contribution_factor:        # how much the gap drives the account's risk (AI proposes, people can change it)
+    primary_driver: 1.0
+    material_contributor: 0.6
+    supporting_factor: 0.3
+    mention_only: 0.1
+
+priority_weights:            # Resonance Score components (0-100), business-owned
+  revenue_at_risk: 0.35
+  affected_arr: 0.15
+  account_breadth: 0.15
+  renewal_urgency: 0.10
+  adoption_impact: 0.10
+  strategic_reach: 0.10
+  evidence_strength: 0.05
+
+recency_days: 60
