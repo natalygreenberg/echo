@@ -24,35 +24,35 @@ accounts = [
     # crm_risk (open risk record set by the CSM: churn_risk = churn, downsell_risk = downsell), lifecycle_stage, go_live_date
     ("A01", "Northwind Logistics", "Enterprise", "UK", 240000, "2027-02-10", 42, "declining", True, "Dana Levi", "churn_risk", "live", ""),
     ("A02", "Brightpath Health", "Enterprise", "US", 180000, "2027-08-30", 78, "stable", True, "Dana Levi", "none", "live", ""),
-    ("A03", "Lumen Fintech", "Mid-Market", "UK", 96000, "2027-01-25", 55, "declining", False, "Omer Katz", "churn_risk", "live", ""),
-    ("A04", "Cedar & Co Retail", "Mid-Market", "US", 72000, "2027-06-15", 81, "growing", False, "Omer Katz", "none", "live", ""),
+    ("A03", "Lumen Fintech", "Mid-Market", "UK", 96000, "2027-01-25", 55, "declining", False, "Josh Miller", "churn_risk", "live", ""),
+    ("A04", "Cedar & Co Retail", "Mid-Market", "US", 72000, "2027-06-15", 81, "growing", False, "Josh Miller", "none", "live", ""),
     ("A05", "Orbit Games", "Mid-Market", "DE", 84000, "2027-03-20", 48, "declining", False, "Maya Cohen", "downsell_risk", "live", ""),
     ("A06", "Tidewater Manufacturing", "Enterprise", "DE", 210000, "2027-04-05", 63, "stable", True, "Maya Cohen", "downsell_risk", "live", ""),
-    ("A07", "Pixel Studio", "SMB", "IL", 18000, "2027-01-10", 70, "stable", False, "Noa Ben-David", "none", "live", ""),
-    ("A08", "Greenleaf Foods", "SMB", "US", 22000, "2027-09-01", 85, "growing", False, "Noa Ben-David", "none", "live", ""),
-    ("A09", "Atlas Engineering", "Mid-Market", "UK", 66000, "2027-02-28", 58, "stable", False, "Omer Katz", "none", "live", ""),
-    ("A10", "Harbor Legal", "SMB", "US", 15000, "2027-05-12", 74, "stable", False, "Noa Ben-David", "none", "live", ""),
+    ("A07", "Pixel Studio", "SMB", "IL", 18000, "2027-01-10", 70, "stable", False, "Emma Clark", "none", "live", ""),
+    ("A08", "Greenleaf Foods", "SMB", "US", 22000, "2027-09-01", 85, "growing", False, "Emma Clark", "none", "live", ""),
+    ("A09", "Atlas Engineering", "Mid-Market", "UK", 66000, "2027-02-28", 58, "stable", False, "Josh Miller", "none", "live", ""),
+    ("A10", "Harbor Legal", "SMB", "US", 15000, "2027-05-12", 74, "stable", False, "Emma Clark", "none", "live", ""),
     ("A11", "Quantix Analytics", "Mid-Market", "US", 108000, "2027-10-20", 88, "growing", True, "Maya Cohen", "none", "live", ""),
     ("A12", "Summit Education", "Enterprise", "NL", 160000, "2027-01-31", 51, "declining", True, "Dana Levi", "churn_risk", "live", ""),
-    ("A13", "Nova Robotics", "SMB", "DE", 26000, "2027-07-07", 66, "stable", False, "Noa Ben-David", "none", "live", ""),
-    ("A14", "Riverbend Hotels", "Mid-Market", "UK", 78000, "2027-03-05", 45, "declining", False, "Omer Katz", "churn_risk", "live", ""),
-    ("A15", "Juniper Dental", "SMB", "US", 14000, "2027-04-18", 79, "stable", False, "Noa Ben-David", "none", "live", ""),
-    ("A16", "Kite Couriers", "SMB", "UK", 21000, "2027-06-02", 72, "stable", False, "Noa Ben-David", "none", "live", ""),
-    ("A17", "Mosaic Design", "SMB", "IL", 12000, "2027-08-14", 80, "growing", False, "Noa Ben-David", "none", "live", ""),
-    ("A18", "Fjord Outdoor", "SMB", "DE", 17000, "2027-03-28", 68, "stable", False, "Noa Ben-David", "none", "live", ""),
+    ("A13", "Nova Robotics", "SMB", "DE", 26000, "2027-07-07", 66, "stable", False, "Emma Clark", "none", "live", ""),
+    ("A14", "Riverbend Hotels", "Mid-Market", "UK", 78000, "2027-03-05", 45, "declining", False, "Josh Miller", "churn_risk", "live", ""),
+    ("A15", "Juniper Dental", "SMB", "US", 14000, "2027-04-18", 79, "stable", False, "Emma Clark", "none", "live", ""),
+    ("A16", "Kite Couriers", "SMB", "UK", 21000, "2027-06-02", 72, "stable", False, "Emma Clark", "none", "live", ""),
+    ("A17", "Mosaic Design", "SMB", "IL", 12000, "2027-08-14", 80, "growing", False, "Emma Clark", "none", "live", ""),
+    ("A18", "Fjord Outdoor", "SMB", "DE", 17000, "2027-03-28", 68, "stable", False, "Emma Clark", "none", "live", ""),
     ("A19", "Halcyon Insurance", "Enterprise", "US", 230000, "2027-05-20", 82, "growing", True, "Dana Levi", "none", "live", ""),
     ("A20", "Meridian Biotech", "Mid-Market", "US", 88000, "2027-09-15", 76, "stable", False, "Maya Cohen", "none", "implementation", "2027-01-20"),
     # accounts with little or no feedback in the period: most customers don't raise product gaps
-    ("A21", "Corvid Security", "Mid-Market", "UK", 92000, "2027-05-30", 84, "growing", False, "Omer Katz", "none", "live", ""),
-    ("A22", "Larkspur Media", "SMB", "US", 19000, "2027-02-14", 77, "stable", False, "Noa Ben-David", "none", "live", ""),
+    ("A21", "Corvid Security", "Mid-Market", "UK", 92000, "2027-05-30", 84, "growing", False, "Josh Miller", "none", "live", ""),
+    ("A22", "Larkspur Media", "SMB", "US", 19000, "2027-02-14", 77, "stable", False, "Emma Clark", "none", "live", ""),
     ("A23", "Helio Energy", "Enterprise", "DE", 195000, "2027-11-01", 80, "stable", True, "Maya Cohen", "none", "live", ""),
-    ("A24", "Bramble & Finch", "SMB", "UK", 16000, "2027-07-21", 73, "stable", False, "Noa Ben-David", "none", "live", ""),
+    ("A24", "Bramble & Finch", "SMB", "UK", 16000, "2027-07-21", 73, "stable", False, "Emma Clark", "none", "live", ""),
 ]
 accounts += [
     ("A25", "Sterling Pharma", "Enterprise", "UK", 220000, "2027-03-15", 58, "declining", True, "Dana Levi", "churn_risk", "live", ""),
     ("A26", "Polar Freight", "Mid-Market", "DE", 74000, "2027-02-20", 61, "stable", False, "Maya Cohen", "none", "live", ""),
-    ("A27", "Bluefin Retail", "Mid-Market", "US", 81000, "2027-07-10", 77, "stable", False, "Omer Katz", "none", "live", ""),
-    ("A28", "Copperline Media", "SMB", "UK", 19000, "2027-04-02", 70, "stable", False, "Noa Ben-David", "none", "live", ""),
+    ("A27", "Bluefin Retail", "Mid-Market", "US", 81000, "2027-07-10", 77, "stable", False, "Josh Miller", "none", "live", ""),
+    ("A28", "Copperline Media", "SMB", "UK", 19000, "2027-04-02", 70, "stable", False, "Emma Clark", "none", "live", ""),
     ("A29", "Vantage Consulting", "Enterprise", "US", 205000, "2027-06-30", 72, "growing", True, "Dana Levi", "none", "live", ""),
     # missing ARR on purpose: impact must show as incomplete, never as $0
     ("A30", "Nimbus Labs", "Mid-Market", "IL", "", "2027-05-05", 69, "stable", False, "Maya Cohen", "none", "live", ""),
@@ -106,10 +106,10 @@ calls = [
      "then copy them around. We need scheduling inside Bob, next to time and attendance, not another system to pay for.\n"
      "Dana: Have you looked at the scheduling integrations?\n"
      "Priya: Procurement won't approve another vendor. Leadership asked me to evaluate an HR suite with built-in scheduling before our renewal."),
-    ("CALL-102", "A09", "2026-10-28", "Omer Katz (CSM); Tom Wright (People Ops Lead)",
+    ("CALL-102", "A09", "2026-10-28", "Josh Miller (CSM); Tom Wright (People Ops Lead)",
      "Tom: Last week someone uploaded the wrong column in a bulk import and 60 job titles got overwritten. "
      "There was no way to undo it, so we fixed them one by one.\n"
-     "Omer: Painful. Anything else?\n"
+     "Josh: Painful. Anything else?\n"
      "Tom: The approval reminder emails have been arriving twice since last Tuesday, can someone check that?"),
     ("CALL-103", "A12", "2026-12-03", "Dana Levi (CSM); Helen Brooks (CHRO)",
      "Helen: I'll be direct. We run payroll for 1,400 people in the Netherlands through a local provider and a monthly file. "
@@ -121,10 +121,10 @@ calls = [
      "so finance re-checks every change against the provider each month.\n"
      "Maya: That's a lot of manual work.\n"
      "Lukas: It is. Thanks for the session on review cycles by the way, it was really helpful."),
-    ("CALL-105", "A14", "2026-11-26", "Omer Katz (CSM); Sarah Mills (Head of People)",
+    ("CALL-105", "A14", "2026-11-26", "Josh Miller (CSM); Sarah Mills (Head of People)",
      "Sarah: Peak season is coming and our hotel managers schedule housekeeping and front desk shifts on paper. "
      "We clock in through Bob, but the rota lives somewhere else, so nobody trusts the hours.\n"
-     "Omer: Which part hurts most?\n"
+     "Josh: Which part hurts most?\n"
      "Sarah: Not having the rota where the people data is. It's a must-have for us."),
     ("CALL-106", "A11", "2026-11-18", "Maya Cohen (CSM); Ravi Menon (People Analytics Lead)",
      "Ravi: We'd love to build our own small internal apps on top of our Bob data, like an onboarding buddy matcher. "
@@ -132,17 +132,17 @@ calls = [
     ("CALL-107", "A02", "2026-09-30", "Dana Levi (CSM); Mark Ellis (Talent Lead)",
      "Mark: The AI match score on candidates is great. Our recruiters keep asking why they can't sort the whole pipeline "
      "by it and auto-reject anyone below 40 percent. It would save hours."),
-    ("CALL-108", "A07", "2026-11-05", "Noa Ben-David (CSM); Gal Amir (Office Manager)",
+    ("CALL-108", "A07", "2026-11-05", "Emma Clark (CSM); Gal Amir (Office Manager)",
      "Gal: I did a bulk import to update start dates for our freelancers and used the wrong file. "
      "There's no undo, so I spent an afternoon putting the old values back by hand."),
-    ("CALL-109", "A04", "2026-12-02", "Omer Katz (CSM); Jenna Ruiz (Store Operations Director)",
+    ("CALL-109", "A04", "2026-12-02", "Josh Miller (CSM); Jenna Ruiz (Store Operations Director)",
      "Jenna: Our store managers build weekly rotas in a separate app and then check hours in Bob. "
      "If the two can't live in one place, our CFO wants to move time tracking into the scheduling app and stop using "
      "Bob's time and attendance module."),
 ]
 calls += [
-    ("CALL-111", "A08", "2026-09-14", "Noa Ben-David (CSM); Ana Costa (HR Generalist)",
-     "Noa: Some customers ask for scheduling inside Bob. How is it for you?\n"
+    ("CALL-111", "A08", "2026-09-14", "Emma Clark (CSM); Ana Costa (HR Generalist)",
+     "Emma: Some customers ask for scheduling inside Bob. How is it for you?\n"
      "Ana: Honestly we're happy with Deputy for rotas, it syncs fine. We don't need that in Bob."),
     ("CALL-112", "A25", "2026-11-30", "Dana Levi (CSM); Oliver Grant (Group HR Director)",
      "Oliver: Two things keep coming up. Our scientists report to a line manager and a project lead, and Bob only shows "
@@ -155,7 +155,7 @@ calls += [
      "We can't do that until pay bands support multiple currencies. Today it's one country at a time in Excel.\n"
      "Dana: So the rollout is on hold?\n"
      "Priyanka: Until that's solved, yes."),
-    ("CALL-114", "A27", "2026-07-22", "Omer Katz (CSM); Leo Park (HR Manager)",
+    ("CALL-114", "A27", "2026-07-22", "Josh Miller (CSM); Leo Park (HR Manager)",
      "Leo: When a manager goes on holiday, nobody can approve their team's time off. "
      "We end up asking IT to change the approver by hand."),
 ]
@@ -398,9 +398,9 @@ labels = [
     ("EM-414", "A01", "product_gap", "G3", "blocker", "churn"),       # duplicate of EM-401 (same text)
     ("EM-416", "A27", "enablement", "", "", "none"),                  # Teams approvals exist (similar wording, not G5)
     ("EM-417", "A22", "product_gap", "G8", "workaround", "none"),
-    ("CALL-110", "A19", "product_gap", "G7", "workaround", "none"),   # incoming batch: the brief's example
+    ("CALL-110", "A19", "product_gap", "G7", "workaround", "contraction"),   # incoming batch: the brief's example
     ("TCK-2013", "A05", "product_gap", "G7", "workaround", "none"),   # incoming: asks "is this a bug?" but it's a gap
-    ("EM-415", "A29", "product_gap", "G7", "workaround", "none"),     # incoming
+    ("EM-415", "A19", "product_gap", "G7", "workaround", "none"),     # incoming
 ]
 write("labels.csv", ["source_id", "account_id", "expected_class", "expected_gaps",
                      "expected_severity", "expected_commercial_signal"], labels)
@@ -422,7 +422,7 @@ for a, pcts in usage_profile.items():
 write("module_arr.csv", ["account_id", "module", "arr_usd"], rows)
 
 # ---------------- Incoming batch: arrives after the last run ----------------
-# The brief's own example: a reporting limitation in a call, a support ticket and an email from different accounts.
+# The brief's own example: one reporting limitation in a call, a ticket and an email. A19 reports it twice (counted once).
 incoming = [
     ("CALL-110", "Call transcript", "A19", "2026-12-08",
      "Dana: How's the board reporting going?\n"
@@ -430,11 +430,12 @@ incoming = [
      "Bob has both, but we can't put attendance and payroll fields in the same report. "
      "So someone exports both to Excel and joins them by hand.\n"
      "Dana: How long does that take?\n"
-     "Rachel: About two days a month, and the numbers never quite match."),
+     "Rachel: About two days a month, and the numbers never quite match. Our CFO is now asking if we should move "
+     "reporting to a BI tool and drop Bob's analytics at renewal."),
     ("TCK-2013", "Support ticket", "A05", "2026-12-04",
      "Report with attendance and payroll fields. I'm trying to build a report with attendance hours and payroll cost "
      "per department, but I can't add fields from both modules to the same report. Is this a bug?"),
-    ("EM-415", "Email", "A29", "2026-12-11",
+    ("EM-415", "Email", "A19", "2026-12-11",
      "Overtime vs payroll cost. Hi Dana, our CFO asks every month for overtime hours next to payroll cost. "
      "We still can't combine attendance and payroll data in one report, so finance rebuilds it in Excel."),
 ]
