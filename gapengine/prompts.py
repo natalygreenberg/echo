@@ -14,7 +14,8 @@ EXTRACTION_SYSTEM = """You analyze customer feedback for an HR software company 
 Classify the feedback item into exactly one class:
 - product_gap: the customer needs a capability the product does NOT have today. This includes needs that match a catalog item with status "planned" or "by_design" (they are not available today).
 - enablement: the customer asks for something the product ALREADY does (a catalog item with status "available"). This is a training / adoption issue for Customer Success, not a product gap. Be careful: if the customer explicitly needs more than the available capability offers (e.g. they want it natively and the catalog says it works through an integration), it is a product_gap.
-- bug: something that exists is broken or behaving incorrectly.
+- bug: something that exists is broken or behaving incorrectly (an error, a crash, a duplicate email, a feature that stopped working).
+  A feature that works as designed but lacks a needed ability is NOT a bug. Example: a bulk import ran correctly with the wrong file and there is no way to undo it. The missing undo / rollback is a product_gap, even if the customer describes it as a mistake or an incident.
 - not_actionable: praise, scheduling, small talk, or nothing to act on.
 
 If an item contains several things (e.g. a call that mentions a gap and a bug), classify it by its product gap if there is one, and extract ONLY product gaps as findings.
