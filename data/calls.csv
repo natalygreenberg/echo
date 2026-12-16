@@ -3,8 +3,8 @@ CALL-101,A01,2026-11-20,Dana Levi (CSM); Priya Shah (HR Director),"Dana: How are
 Priya: Honestly, rotas are the problem. We have 900 shift workers and we still build schedules in spreadsheets and then copy them around. We need scheduling inside Bob, next to time and attendance, not another system to pay for.
 Dana: Have you looked at the scheduling integrations?
 Priya: Procurement won't approve another vendor. Leadership asked me to evaluate an HR suite with built-in scheduling before our renewal."
-CALL-102,A09,2026-10-28,Omer Katz (CSM); Tom Wright (People Ops Lead),"Tom: Last week someone uploaded the wrong column in a bulk import and 60 job titles got overwritten. There was no way to undo it, so we fixed them one by one.
-Omer: Painful. Anything else?
+CALL-102,A09,2026-10-28,Josh Miller (CSM); Tom Wright (People Ops Lead),"Tom: Last week someone uploaded the wrong column in a bulk import and 60 job titles got overwritten. There was no way to undo it, so we fixed them one by one.
+Josh: Painful. Anything else?
 Tom: The approval reminder emails have been arriving twice since last Tuesday, can someone check that?"
 CALL-103,A12,2026-12-03,Dana Levi (CSM); Helen Brooks (CHRO),"Helen: I'll be direct. We run payroll for 1,400 people in the Netherlands through a local provider and a monthly file. Another vendor showed us native Dutch payroll in the same platform, and we're evaluating them ahead of the renewal.
 Dana: Understood. Can I set up time with our product team?
@@ -12,14 +12,14 @@ Helen: Please do, soon."
 CALL-104,A06,2026-11-12,Maya Cohen (CSM); Lukas Becker (HR Manager),"Lukas: Payroll is still the blocker for us. Germany is our biggest country and we can't run payroll in Bob, so finance re-checks every change against the provider each month.
 Maya: That's a lot of manual work.
 Lukas: It is. Thanks for the session on review cycles by the way, it was really helpful."
-CALL-105,A14,2026-11-26,Omer Katz (CSM); Sarah Mills (Head of People),"Sarah: Peak season is coming and our hotel managers schedule housekeeping and front desk shifts on paper. We clock in through Bob, but the rota lives somewhere else, so nobody trusts the hours.
-Omer: Which part hurts most?
+CALL-105,A14,2026-11-26,Josh Miller (CSM); Sarah Mills (Head of People),"Sarah: Peak season is coming and our hotel managers schedule housekeeping and front desk shifts on paper. We clock in through Bob, but the rota lives somewhere else, so nobody trusts the hours.
+Josh: Which part hurts most?
 Sarah: Not having the rota where the people data is. It's a must-have for us."
 CALL-106,A11,2026-11-18,Maya Cohen (CSM); Ravi Menon (People Analytics Lead),"Ravi: We'd love to build our own small internal apps on top of our Bob data, like an onboarding buddy matcher. Right now we export everything into a separate tool to do that. It's not urgent, but it would be great."
 CALL-107,A02,2026-09-30,Dana Levi (CSM); Mark Ellis (Talent Lead),Mark: The AI match score on candidates is great. Our recruiters keep asking why they can't sort the whole pipeline by it and auto-reject anyone below 40 percent. It would save hours.
-CALL-108,A07,2026-11-05,Noa Ben-David (CSM); Gal Amir (Office Manager),"Gal: I did a bulk import to update start dates for our freelancers and used the wrong file. There's no undo, so I spent an afternoon putting the old values back by hand."
-CALL-109,A04,2026-12-02,Omer Katz (CSM); Jenna Ruiz (Store Operations Director),"Jenna: Our store managers build weekly rotas in a separate app and then check hours in Bob. If the two can't live in one place, our CFO wants to move time tracking into the scheduling app and stop using Bob's time and attendance module."
-CALL-111,A08,2026-09-14,Noa Ben-David (CSM); Ana Costa (HR Generalist),"Noa: Some customers ask for scheduling inside Bob. How is it for you?
+CALL-108,A07,2026-11-05,Emma Clark (CSM); Gal Amir (Office Manager),"Gal: I did a bulk import to update start dates for our freelancers and used the wrong file. There's no undo, so I spent an afternoon putting the old values back by hand."
+CALL-109,A04,2026-12-02,Josh Miller (CSM); Jenna Ruiz (Store Operations Director),"Jenna: Our store managers build weekly rotas in a separate app and then check hours in Bob. If the two can't live in one place, our CFO wants to move time tracking into the scheduling app and stop using Bob's time and attendance module."
+CALL-111,A08,2026-09-14,Emma Clark (CSM); Ana Costa (HR Generalist),"Emma: Some customers ask for scheduling inside Bob. How is it for you?
 Ana: Honestly we're happy with Deputy for rotas, it syncs fine. We don't need that in Bob."
 CALL-112,A25,2026-11-30,Dana Levi (CSM); Oliver Grant (Group HR Director),"Oliver: Two things keep coming up. Our scientists report to a line manager and a project lead, and Bob only shows one manager, so approvals and reviews go to the wrong person.
 Dana: Understood. And the second?
@@ -27,4 +27,4 @@ Oliver: Compensation. We pay in pounds, euros and dollars, and the pay bands onl
 CALL-113,A29,2026-12-01,Dana Levi (CSM); Priyanka Rao (VP Total Rewards),"Priyanka: We planned to roll out Bob Compensation to all twelve countries next year. We can't do that until pay bands support multiple currencies. Today it's one country at a time in Excel.
 Dana: So the rollout is on hold?
 Priyanka: Until that's solved, yes."
-CALL-114,A27,2026-07-22,Omer Katz (CSM); Leo Park (HR Manager),"Leo: When a manager goes on holiday, nobody can approve their team's time off. We end up asking IT to change the approver by hand."
+CALL-114,A27,2026-07-22,Josh Miller (CSM); Leo Park (HR Manager),"Leo: When a manager goes on holiday, nobody can approve their team's time off. We end up asking IT to change the approver by hand."

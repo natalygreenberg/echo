@@ -60,6 +60,6 @@ FB-314,A30,product_gap,G10,workaround,none
 EM-414,A01,product_gap,G3,blocker,churn
 EM-416,A27,enablement,,,none
 EM-417,A22,product_gap,G8,workaround,none
-CALL-110,A19,product_gap,G7,workaround,none
+CALL-110,A19,product_gap,G7,workaround,contraction
 TCK-2013,A05,product_gap,G7,workaround,none
-EM-415,A29,product_gap,G7,workaround,none
+EM-415,A19,product_gap,G7,workaround,none
