@@ -39,7 +39,7 @@ class AnthropicClient(LLMClient):
 
     def chat(self, *, model, system, messages, tools, max_tokens=2000):
         """One turn of a tool-using conversation. Returns content blocks as plain dicts."""
-        resp = self._client.messages.create(model=model, max_tokens=max_tokens, temperature=0, system=system,
+        resp = self._client.messages.create(model=model, max_tokens=max_tokens, system=system,
                                             messages=messages, tools=tools)
         self._track(model, resp)
         blocks = []
@@ -55,7 +55,6 @@ class AnthropicClient(LLMClient):
         resp = self._client.messages.create(
             model=model,
             max_tokens=max_tokens,
-            temperature=0,
             system=system,
             messages=[{"role": "user", "content": user}],
             tools=[{"name": tool_name, "description": "Return the structured result.",
