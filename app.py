@@ -556,12 +556,21 @@ def welcome():
 .rc .t {flex:1; min-width:0;} .rc .n {font-size:15px; font-weight:600; color:#16142E;}
 .rc .r {font-size:13px; color:#6B6979; margin-top:1px;} .rc .s {font-size:13.5px; color:#45444B; margin-top:6px;}
 @media (max-width: 640px) {
-  .wl {min-height:auto; padding:28px 24px 32px 24px;}
-  .wl-mid {padding:28px 0 6px 0; gap:14px;}
-  .wl-tag {font-size:32px;}
-  .wl .wl-sub, .stMarkdown .wl p.wl-sub {font-size:16px !important;}
-  .wl-foot {margin-top:18px;}
-  .st-key-wr {padding:28px 20px 40px 20px;}
+  /* phone: brand in a compact header, all three roles and Continue on the first screen */
+  .wl {min-height:auto; padding:18px 20px 20px 20px;}
+  .wl-logo {gap:9px;} .wl-logo svg {width:24px; height:24px;} .wl-logo img {height:20px;}
+  .wl-mid {padding:16px 0 0 0; gap:8px;}
+  .wl-tag {font-size:24px; line-height:1.15;}
+  .wl .wl-sub, .stMarkdown .wl p.wl-sub {font-size:14.5px !important; line-height:1.4 !important;}
+  .wl-foot {margin-top:10px; font-size:11.5px;}
+  .st-key-wr {padding:24px 16px 28px 16px; gap:9px;}
+  .wr-title {font-size:19px; margin:10px 0 2px 0;}
+  [class*="st-key-rc_"] {padding:13px 14px; margin-bottom:0;}
+  .rc {align-items:center; gap:12px;}
+  .rc .av {width:34px; height:34px; flex:0 0 34px; font-size:12.5px;}
+  .rc .n {font-size:15px;} .rc .r {font-size:12.5px;} .rc .s {display:none;}
+  .rc .ck {width:18px; height:18px; flex:0 0 18px;}
+  .st-key-enter_btn button {height:44px; margin-top:4px;}
 }
 .rc .ck {width:20px; height:20px; flex:0 0 20px; border-radius:50%; background:#6D5EF5; display:flex; align-items:center; justify-content:center;}
 .st-key-enter_btn button {background:#6D5EF5 !important; border-color:#6D5EF5 !important; color:#FFFFFF !important;

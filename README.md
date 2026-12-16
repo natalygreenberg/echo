@@ -3,7 +3,7 @@
 
 Echo is an AI-powered product intelligence layer. It turns customer feedback from every channel into evidence-backed product gaps, connects each gap to its commercial impact, helps Product prioritize what matters, and returns decisions to Customer Success.
 
-**Live prototype:** [echo-loop.streamlit.app](https://echo-loop.streamlit.app) · no login or API key needed
+**Live prototype:** [echo-loop.streamlit.app](https://echo-loop.streamlit.app) · no login or API key needed · works on desktop and mobile
 > If you see "this app has gone to sleep", click the button to wake it (about 30 seconds).
 
 ---
@@ -17,11 +17,11 @@ Echo is an AI-powered product intelligence layer. It turns customer feedback fro
 | **ECHO BACK** | Updates | Every affected account gets an update task with a drafted message once Product decides, including "Not planned" |
 
 ## A 3-minute demo
-1. **Overview** opens on the last saved run. Note the insight: *the loudest signal doesn't always have the highest impact*, and **Unheard ARR**: revenue at risk with no vote in the CRM.
+1. **Choose a role** on the entry screen: Amit (Product Manager), Emma (Customer Success Manager) or Sarah (RevOps). In production, the view comes from sign-in. **Overview** then opens on the last saved run. Note the insight: *the loudest signal doesn't always have the highest impact*, and **Unheard ARR**: revenue at risk with no vote in the CRM.
 2. Three new signals are waiting (the brief's example: a reporting limitation in a call, a ticket that asks "is this a bug?", and an email). Press **Run analysis**: Claude processes the three signals live (a few seconds, about $0.03). **What changed** shows Cross-module reports moving up (#10 → #5 in the reference run) and explains why: new signals, new accounts, more impacted ARR. One account reports the gap in both a call and an email, and its ARR is counted once.
 3. Open the gap. **Overview** shows the problem, customer goal, workaround, impact (impacted ARR, at risk, not at risk, estimated revenue at risk) and the Resonance Score breakdown. **Evidence** shows every quote with its source. **Accounts** lets a CSM validate the votes Echo drafted.
 4. **Decision**: set *Planned*, a note, an owner, effort in sprints and a target date. Then open **Updates**: each affected account has a drafted message. Mark one as updated and watch the Echo-back rate move.
-5. Switch **role** (Product, Customer Success, RevOps) to see *My work* change. Try **What-if** on Product gaps: change weights, segments or effort and preview the new ranking without touching source data.
+5. Switch **role** from the profile card at the bottom of the sidebar to see *My work* change. Try **What-if** on Product gaps: change weights, segments or effort and preview the new ranking without touching source data.
 6. **Admin**: sources (edit, upload, reset), runs, mapping, scoring, errors, audit, evals, architecture and assumptions.
 
 Your changes are saved to your own workspace (the `?ws=` in the URL) and survive a refresh.
@@ -82,7 +82,7 @@ pytest -q                                                      # runs without an
 
 ## Repository
 ```
-app.py                Echo web app: Overview · Product gaps · Accounts · Updates · Admin
+app.py                Echo web app: entry screen · Overview · Product gaps · Accounts · Updates · How Echo works · Admin
 gapengine/            sources, llm, prompts, extract, consolidate, impact, prioritize, pipeline, agent, evaluate, workspace
 config/settings.yaml  Business rules, Resonance weights, models, prices, demo budget
 data/                 Mock CRM (accounts, risks, module ARR, feedback records, votes, feature requests, decisions),
