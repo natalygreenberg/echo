@@ -39,28 +39,42 @@ class AnthropicClient(LLMClient):
 
     def chat(self, *, model, system, messages, tools, max_tokens=2000):
         """One turn of a tool-using conversation. Returns content blocks as plain dicts."""
-        resp = self._client.messages.create(model=model, max_tokens=max_tokens, system=system,
+        resp = self._client.messages.create(model=model, max_tokens=max(max_tokens, 8000), system=system,
                                             messages=messages, tools=tools)
         self._track(model, resp)
         blocks = []
         for b in resp.content:
-            if b.type == "text":
+            if b.type == "thinking":   # passed back unchanged on the next turn
+                blocks.append({"type": "thinking", "thinking": b.thinking, "signature": b.signature})
+            elif b.type == "redacted_thinking":
+                blocks.append({"type": "redacted_thinking", "data": b.data})
+            elif b.type == "text":
                 blocks.append({"type": "text", "text": b.text})
             elif b.type == "tool_use":
                 blocks.append({"type": "tool_use", "id": b.id, "name": b.name, "input": dict(b.input)})
         return blocks
 
+    @staticmethod
+    def supports_forced_tool(model: str) -> bool:
+        # Sonnet 5.5, Opus 5.5 and the 5.1+ Fable and Mythos models return 400 on a forced tool_choice.
+        return not any(m in model for m in ("sonnet-5-5", "opus-5-5", "fable", "mythos"))
+
     def structured(self, *, model, system, user, tool_name, schema, max_tokens=2000):
-        # Forced tool use = the model must answer in the schema.
-        resp = self._client.messages.create(
-            model=model,
-            max_tokens=max_tokens,
-            system=system,
-            messages=[{"role": "user", "content": user}],
-            tools=[{"name": tool_name, "description": "Return the structured result.",
-                    "input_schema": schema}],
-            tool_choice={"type": "tool", "name": tool_name},
-        )
+        tool = {"name": tool_name, "description": "Return the structured result.", "input_schema": schema}
+        if self.supports_forced_tool(model):
+            # Forced tool use = the model must answer in the schema.
+            resp = self._client.messages.create(
+                model=model, max_tokens=max_tokens, system=system,
+                messages=[{"role": "user", "content": user}],
+                tools=[tool], tool_choice={"type": "tool", "name": tool_name})
+        else:
+            # Newer models reject forced tool use. The tool stays optional, the prompt requires it,
+            # and the caller's schema validation retries if the answer is missing or malformed.
+            resp = self._client.messages.create(
+                model=model, max_tokens=max(max_tokens, 16000),
+                system=system + f"\n\nAlways answer by calling the {tool_name} tool exactly once.",
+                messages=[{"role": "user", "content": user}],
+                tools=[tool], tool_choice={"type": "auto"})
         self._track(model, resp)
         for block in resp.content:
             if getattr(block, "type", None) == "tool_use":
