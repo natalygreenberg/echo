@@ -546,8 +546,10 @@ def welcome():
   margin-bottom:6px; transition:border-color .15s;}
 [class*="st-key-rc_off"]:hover {border-color:#CBC4B8;}
 [class*="st-key-rc_on"] {background:#F4F2FF; border-color:#6D5EF5; box-shadow:0 0 0 1px #6D5EF5;}
-[class*="st-key-pick_"] {position:absolute !important; inset:0; z-index:3; margin:0 !important;}
-[class*="st-key-pick_"] button {width:100%; height:100%; opacity:0; cursor:pointer;}
+[class*="st-key-pick_"] {position:absolute !important; inset:0; width:100% !important; height:100% !important; z-index:3;
+  margin:0 !important;}
+[class*="st-key-pick_"] > div, [class*="st-key-pick_"] [data-testid="stButton"] {width:100% !important; height:100% !important;}
+[class*="st-key-pick_"] button {width:100% !important; height:100% !important; opacity:0; cursor:pointer;}
 .rc {display:flex; gap:14px; align-items:flex-start;}
 .rc .av {width:40px; height:40px; flex:0 0 40px; border-radius:50%; color:#16142E; font-weight:600; font-size:14px;
   display:flex; align-items:center; justify-content:center;}
@@ -586,7 +588,7 @@ def welcome():
                     st.markdown(f'<div class="rc"><span class="av" style="background:{p["bg"]}">{p["initials"]}</span>'
                                 f'<div class="t"><div class="n">{p["name"]}</div><div class="r">{p["title"]}</div>'
                                 f'<div class="s">{p["sees"]}</div></div>{check}</div>', unsafe_allow_html=True)
-                    st.button(f"Choose {p['title']}", key=f"pick_{i}", on_click=pick_role, args=(p["role"],))
+                    st.button(f"Choose {p['title']}", key=f"pick_{i}", on_click=pick_role, args=(p["role"],), width="stretch")
             first = next(p["name"].split()[0] for p in PERSONAS if p["role"] == S.pick)
             st.button(f"Continue as {first} →", key="enter_btn", type="primary", width="stretch", on_click=enter_app)
 
