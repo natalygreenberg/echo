@@ -1192,6 +1192,12 @@ elif S.page == "Admin":
                     u1 = {m: list(v) for m, v in (client.usage or {}).items()}
                     ph.empty()
                     failed = [r for r in a1.records if r.get("status") == "quarantined"]
+                    co_fail = [p for p in a1.problems if "Consolidation" in p or "API error" in p]
+                    if co_fail and not failed:
+                        st.error("Signals were extracted, but grouping them into product gaps failed, so no snapshot "
+                                 f"was created. Error: {'; '.join(co_fail)[:400]}. Press the button again to retry "
+                                 "(extraction results are kept).")
+                        st.stop()
                     if failed:
                         st.error(f"{len(failed)} of {len(a1.records)} signals failed, so no snapshot was created. "
                                  f"First error: {'; '.join(failed[0].get('problems', []))[:300]}. "
