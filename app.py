@@ -30,7 +30,18 @@ from gapengine.sources import (data_quality_report, load_accounts, load_catalog,
                                load_module_arr, load_risks, load_usage, normalize_accounts, registry_from_records,
                                validate_feedback)
 
-st.set_page_config(page_title="Echo", page_icon="◉", layout="wide")
+def _echo_icon():
+    from PIL import Image, ImageDraw
+    n = 128; im = Image.new("RGBA", (n, n), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, n - 1, n - 1], radius=28, fill=(22, 20, 46))
+    c, r = n / 2, 40
+    for a0, a1, w, col in [(205, 295, 9, (155, 145, 255)), (325, 415, 11, (183, 175, 255)), (85, 175, 13, (255, 255, 255))]:
+        d.arc([c - r, c - r, c + r, c + r], a0, a1, fill=col, width=w)
+    d.ellipse([c - 14, c - 14, c + 14, c + 14], fill=(255, 122, 89))
+    return im
+
+
+st.set_page_config(page_title="Echo", page_icon=_echo_icon(), layout="wide")
 SNAPSHOT = DATA_DIR / "demo_snapshot.json"
 ROOT = DATA_DIR.parent
 PAGES = ["Overview", "Product gaps", "Accounts", "Updates"]
@@ -43,29 +54,40 @@ CONTRIB_LABEL = {"primary_driver": "Primary driver", "material_contributor": "Ma
 S = st.session_state
 
 st.markdown("""<style>
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600;700;800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap');
 html, body, [class*="css"], .stMarkdown, .stText, button, input, textarea, select {font-family: 'Geist', sans-serif;}
-h1, h2, h3, h4 {font-family: 'Geist', sans-serif !important; font-weight: 600 !important; letter-spacing: -0.01em;}
+h1, h2, h3, h4 {font-family: 'Funnel Display', sans-serif !important; font-weight: 700 !important; letter-spacing: -0.02em;}
+[data-testid="stMetricValue"] {font-family: 'Funnel Display', sans-serif; font-weight: 700; letter-spacing: -0.02em;}
 code, .mono {font-family: 'Geist Mono', monospace !important; font-weight: 500;}
-.block-container {padding-top: 1.2rem; max-width: 1320px;}
-.wordmark {font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 2.2rem; letter-spacing: -0.03em;
-           line-height: 1; color: #1F1F24;}
+.stApp {background: #F6F6F9;}
+.block-container {padding-top: 3.6rem; max-width: 1320px;}
+.band {background: #16142E; border-radius: 16px; padding: 18px 26px; margin-bottom: 14px; display:flex;
+       align-items: center; gap: 22px; flex-wrap: wrap;}
+.band .wordmark {color: #FFFFFF;} .band .tagline {color: #B7AFFF;} .brand {display:flex; align-items:center; gap:12px;}
+[data-testid="stMetric"] {background:#FFFFFF; border:1px solid #E7E6EF; border-radius:12px; padding:12px 16px;}
+[data-testid="stVerticalBlockBorderWrapper"] {background:#FFFFFF;}
+[data-testid="stExpander"] details {background:#FFFFFF; border-radius:12px;}
+.stTabs [data-baseweb="tab-panel"] {background: transparent;}
+.wordmark {font-family: 'Funnel Display', sans-serif; font-weight: 700; font-size: 2.2rem; letter-spacing: -0.035em;
+           line-height: 1; color: #16142E;}
 .tagline {font-family: 'Geist', sans-serif; font-weight: 500; color: #5F5E66; font-size: 0.98rem;}
-.hero {font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 1.6rem; letter-spacing: -0.02em;}
+.hero {font-family: 'Funnel Display', sans-serif; font-weight: 600; font-size: 1.6rem; letter-spacing: -0.02em;}
 .pill {display:inline-block; padding:1px 9px; border-radius:10px; font-size:0.78rem; margin:0 4px 3px 0; white-space:nowrap;}
 .ai {background:#EEEDFE; color:#3C3489;} .ok {background:#EAF3DE; color:#27500A;} .risk {background:#FCEBEB; color:#791F1F;}
 .warn {background:#FAEEDA; color:#633806;} .crm {background:#E6F1FB; color:#0C447C;} .neutral {background:#F0F0F2; color:#45444B;}
 .small {font-size:0.84rem; color:#5F5E66;}
 .quote {border-left:3px solid #AFA9EC; padding:2px 0 2px 12px; margin:4px 0 2px 0;}
 .loop {display:flex; gap:0; margin: 6px 0 2px 0;}
-.loop div {flex:1; padding:10px 14px; background:#F5F5F7; border-right:3px solid #fff;}
-.loop div:first-child {border-radius:10px 0 0 10px;} .loop div:last-child {border-radius:0 10px 10px 0; border-right:none;}
-.loop .st {font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:0.95rem; letter-spacing:0.04em; color:#534AB7;}
+.loop > div {flex:1; padding:12px 16px; background:#FFFFFF; border:1px solid #E7E6EF; border-right:none;}
+.loop > div:last-child {border-right:1px solid #E7E6EF;}
+.loop > div:first-child {border-radius:12px 0 0 12px;} .loop > div:last-child {border-radius:0 12px 12px 0;}
+.loop .st {font-family:'Funnel Display',sans-serif; font-weight:700; font-size:0.95rem; letter-spacing:0.06em; color:#6D5EF5;}
+.loop > div:last-child .st {color:#E8603F;}
 .loop .ob {font-size:0.8rem; color:#5F5E66;} .loop .n {font-size:1.5rem; font-weight:600; color:#1F1F24;}
 .changed {animation: glow 2.4s ease-out 1; border-radius:10px;}
 @keyframes glow {0% {background:#EEEDFE;} 100% {background:transparent;}}
 .converge {position:relative; height:70px; margin:6px 0;}
-.converge span {position:absolute; width:9px; height:9px; border-radius:50%; background:#7F77DD; top:30px; left:50%;
+.converge span {position:absolute; width:9px; height:9px; border-radius:50%; background:#9B91FF; top:30px; left:50%;
                 animation: conv 1.6s ease-in-out infinite;}
 @keyframes conv {0% {transform: translate(var(--x), var(--y)); opacity:.25;} 70% {transform: translate(0,0); opacity:1;}
                  100% {transform: translate(0,0); opacity:.2;}}
@@ -234,6 +256,10 @@ def run_analysis(first=False):
         st.warning(str(e))
         return False
     ph.empty()
+    bad = [r for r in ai.records if r.get("status") == "quarantined"]
+    if bad:
+        st.error(f"{len(bad)} signal(s) could not be processed and were isolated. First error: "
+                 f"{'; '.join(bad[0].get('problems', []))[:200]}")
     for k in list(S.cache)[before:]:
         S.cache_extra[k] = S.cache[k]
     S.registry = ai.registry
@@ -334,13 +360,13 @@ def on_nav():
         S.gap = S.account = None
 
 
-h1, h2, h3, h4 = st.columns([1.6, 3.9, 3.0, 0.45])
-h1.markdown('<div class="wordmark">Echo</div>', unsafe_allow_html=True)
-h2.markdown('<div class="tagline" style="padding-top:12px">Hear beyond the noise. See the pattern. Shape what\'s next.</div>',
+st.markdown('<div class="band"><span class="brand"><svg width="40" height="40" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M7.7 16.4 A18 18 0 0 1 31.6 7.7" stroke="#9B91FF" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M38.7 13.7 A18 18 0 0 1 34.3 38.7" stroke="#B7AFFF" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M25.6 41.9 A18 18 0 0 1 6.1 25.6" stroke="#FFFFFF" stroke-width="5.4" fill="none" stroke-linecap="round"/><circle cx="24" cy="24" r="6" fill="#FF7A59"/></svg><span class="wordmark">Echo</span></span>'
+            '<span class="tagline">Hear beyond the noise. See the pattern. Shape what\'s next.</span></div>',
             unsafe_allow_html=True)
+h1, h3, h4 = st.columns([4.6, 3.0, 0.45])
+h1.segmented_control("Navigation", PAGES, key="nav_sel", label_visibility="collapsed", on_change=on_nav)
 S.role = h3.segmented_control("Role", ROLES, key="role_sel", label_visibility="collapsed") or S.role
 h4.button("⚙", help="Admin", key="admin_btn", on_click=go, args=("Admin",))
-st.segmented_control("Navigation", PAGES, key="nav_sel", label_visibility="collapsed", on_change=on_nav)
 
 if S.ai is None:
     st.info(f"No saved AI run found. Run the analysis to process {len(S.sources)} signals "
@@ -1156,7 +1182,8 @@ elif S.page == "Admin":
                     ph.empty()
                     st.warning("Add an API key first.")
                 else:
-                    cache, reg = {}, registry_from_records(S.crm_records)
+                    cache = S.setdefault("snap_cache", {})   # successes are kept; a retry only re-sends failures
+                    reg = registry_from_records(S.crm_records)
                     t0 = time.time()
                     base = load_feedback()
                     # Only the baseline is saved: new signals (the incoming batch, anything a reviewer adds) are
@@ -1164,6 +1191,12 @@ elif S.page == "Admin":
                     a1 = run_ai_stage(client, base, S.catalog, S.settings, cache, registry=reg)
                     u1 = {m: list(v) for m, v in (client.usage or {}).items()}
                     ph.empty()
+                    failed = [r for r in a1.records if r.get("status") == "quarantined"]
+                    if failed:
+                        st.error(f"{len(failed)} of {len(a1.records)} signals failed, so no snapshot was created. "
+                                 f"First error: {'; '.join(failed[0].get('problems', []))[:300]}. "
+                                 "Press the button again to retry only the failed ones.")
+                        st.stop()
                     snap = {"cache": cache, "registry": a1.registry, "overrides": {},
                             "meta": {"generated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
                                      "extraction_model": S.settings["ai"]["extraction_model"],
