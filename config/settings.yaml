@@ -11,7 +11,7 @@ ai:
   max_workers: 4
   agent_model: claude-sonnet-5-5         # Gap Brief agent (tool use)
   session_ai_call_budget: 120            # cost guard for the public demo
-  prompt_version: v6
+  prompt_version: v7
   # list prices, USD per million tokens (input, output), from Anthropic's pricing page, Dec 2026
   price_per_mtok:
     claude-haiku-5-5: [0.10, 0.50]
