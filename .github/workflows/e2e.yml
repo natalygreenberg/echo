@@ -19,4 +19,11 @@ jobs:
       - name: Install Playwright
         run: pip install playwright && python -m playwright install --with-deps chromium
       - name: Walk through the live app
-        run: python tests/e2e_walkthrough.py --url https://echo-loop.streamlit.app
+        run: python tests/e2e_walkthrough.py --url https://echo-loop.streamlit.app --video walkthrough-videos
+      - name: Save a video of each walkthrough
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: walkthrough-videos
+          path: walkthrough-videos/
+          retention-days: 30
