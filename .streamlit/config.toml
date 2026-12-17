@@ -13,3 +13,6 @@ metricValueFontWeight = 600
 
 [client]
 toolbarMode = "minimal"
+
+[runner]
+magicEnabled = false
