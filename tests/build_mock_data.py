@@ -462,7 +462,7 @@ write("crm_feature_requests.csv", ["fr_id", "record_id", "title", "status"], [
 
 # ---------------- Product decisions already recorded ----------------
 write("product_decisions.csv", ["gap_id", "status", "note", "owner", "effort", "target_date"], [
-    ("PFR-1120", "Planned", "User-level AI access in Teams is on the H1 2027 roadmap.", "Amit Shor (PM, Integrations)",
+    ("PFR-1120", "Planned", "User-level AI access in Teams is on the H1 2027 roadmap.", "Ryan Carter (PM, Integrations)",
      "2-3 sprints", "2027-06-30"),
 ])
 print("extra files written")
