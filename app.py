@@ -56,6 +56,31 @@ CONTRIB_LABEL = {"primary_driver": "Primary driver", "material_contributor": "Ma
 S = st.session_state
 
 st.markdown("""<style>
+[data-testid="stMainBlockContainer"] {position:relative;}
+@keyframes echoBar {0% {transform:translateX(-100%); opacity:1;} 100% {transform:translateX(290%); opacity:1;}}
+@keyframes echoSh {0% {background-position:100% 0;} 100% {background-position:0 0;}}
+@keyframes echoIn {to {opacity:1;}}
+.stApp::after {content:""; position:fixed; top:0; left:0; height:3px; width:34%; background:#6D5EF5; border-radius:0 2px 2px 0;
+  z-index:1000001; opacity:0; pointer-events:none;}
+body:has([data-testid="stMain"] [data-stale="true"]) .stApp::after {animation:echoBar .9s ease-in-out .3s infinite;}
+body.echo-nav [data-testid="stMain"] [data-stale="true"] {opacity:0 !important; transition:opacity .12s linear .3s !important;}
+body.echo-nav:has([data-testid="stMain"] [data-stale="true"]) [data-testid="stMainBlockContainer"] > div {opacity:0 !important; transition:opacity 0s linear .3s !important;}
+body.echo-nav:has([data-testid="stMain"] [data-stale="true"]) [data-testid="stMainBlockContainer"]::before {content:"";
+  position:absolute; left:var(--echo-skx, 35px); right:var(--echo-skx, 35px); top:var(--echo-sky, 50px); height:560px; z-index:2;
+  pointer-events:none; opacity:0; background:linear-gradient(90deg,#ECEAF2 0%,#F7F6FA 50%,#ECEAF2 100%); background-size:200% 100%;
+  animation:echoSh 1.2s linear infinite, echoIn 0s linear .3s forwards;
+  --m:linear-gradient(#000 0 0);
+  -webkit-mask:var(--m) 0 0/220px 28px no-repeat, var(--m) 0 52px/100% 40px no-repeat, var(--m) 0 112px/23.5% 84px no-repeat,
+    var(--m) 33.33% 112px/23.5% 84px no-repeat, var(--m) 66.67% 112px/23.5% 84px no-repeat, var(--m) 100% 112px/23.5% 84px no-repeat,
+    var(--m) 0 216px/100% 90px no-repeat, var(--m) 0 330px/100% 36px no-repeat, var(--m) 0 378px/96% 36px no-repeat,
+    var(--m) 0 426px/100% 36px no-repeat, var(--m) 0 474px/92% 36px no-repeat, var(--m) 0 522px/98% 36px no-repeat;
+  mask:var(--m) 0 0/220px 28px no-repeat, var(--m) 0 52px/100% 40px no-repeat, var(--m) 0 112px/23.5% 84px no-repeat,
+    var(--m) 33.33% 112px/23.5% 84px no-repeat, var(--m) 66.67% 112px/23.5% 84px no-repeat, var(--m) 100% 112px/23.5% 84px no-repeat,
+    var(--m) 0 216px/100% 90px no-repeat, var(--m) 0 330px/100% 36px no-repeat, var(--m) 0 378px/96% 36px no-repeat,
+    var(--m) 0 426px/100% 36px no-repeat, var(--m) 0 474px/92% 36px no-repeat, var(--m) 0 522px/98% 36px no-repeat;}
+@media (prefers-reduced-motion: reduce) {body:has([data-testid="stMain"] [data-stale="true"]) .stApp::after {animation:echoIn 0s .3s forwards; transform:none;}
+  body.echo-nav:has([data-testid="stMain"] [data-stale="true"]) [data-testid="stMainBlockContainer"]::before {animation:echoIn 0s .3s forwards;}}
+[data-testid="stHorizontalBlock"]:has(.st-key-whatif_on) {margin-bottom:14px;}
 @import url('https://fonts.googleapis.com/css2?family=Mona+Sans:wght@700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap');
 html, body, [class*="css"], .stMarkdown, .stText, button, input, textarea, select {font-family: 'Geist', sans-serif;
   font-variant-numeric: tabular-nums;}
@@ -169,6 +194,10 @@ section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button,
 [class*="st-key-nav_"] button:hover {background:rgba(255,255,255,0.06) !important; color:#FFFFFF !important;}
 [class*="st-key-nav_on"] button {background:rgba(155,145,255,0.20) !important; color:#FFFFFF !important; box-shadow:inset 3px 0 0 #9B91FF;}
 [class*="st-key-nav_on"] button p {font-weight:600;}
+body.echo-nav [class*="st-key-nav_on"]:not([data-echo-pick]) button {background:transparent !important; color:inherit !important; box-shadow:none;}
+body.echo-nav [class*="st-key-nav_on"]:not([data-echo-pick]) button p {font-weight:inherit;}
+body.echo-nav [data-echo-pick] button {background:rgba(155,145,255,0.20) !important; color:#FFFFFF !important; box-shadow:inset 3px 0 0 #9B91FF;}
+body.echo-nav [data-echo-pick] button p {font-weight:600;}
 .st-key-sidefoot {margin-top:auto; gap:2px;}
 .sb-status {display:flex; align-items:center; gap:8px; font-size:12px; color:#8E89B8; padding:0 10px 8px 10px;}
 .sb-status .dot {width:7px; height:7px; border-radius:50%; background:#3FB27F; flex:0 0 7px;}
@@ -219,6 +248,52 @@ section[data-testid="stSidebar"] [data-testid="stElementContainer"]:has(iframe) 
                 animation: conv 1.6s ease-in-out infinite;}
 @keyframes conv {0% {transform: translate(var(--x), var(--y)); opacity:.25;} 70% {transform: translate(0,0); opacity:1;}
                  100% {transform: translate(0,0); opacity:.2;}}
+/* ===== UI v2 · direction C (blend) with raised cards ===== */
+[data-testid="stAppViewContainer"], [data-testid="stMain"] {background:#F7F6F3;}
+.block-container {max-width:1260px !important;}
+[data-testid="stMetric"], .loop, [data-testid="stExpander"] details, [data-testid="stDataFrame"],
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"]) {
+  border-radius:10px !important; box-shadow:0 1px 3px rgba(23,21,43,.10), 0 12px 30px rgba(23,21,43,.12);}
+[data-testid="stMetric"] {border:1px solid #ECEAF1 !important; transition:transform .15s ease, box-shadow .15s ease;}
+[data-testid="stDataFrame"] {background:#FFFFFF; padding:2px; border:1px solid #ECEAF1;}
+.st-key-kpis [data-testid="stColumn"]:first-child [data-testid="stMetric"] {border-left:1px solid #ECEAF1 !important;}
+.st-key-kpis [data-testid="stColumn"]:first-child [data-testid="stMetricValue"] {color:#B42318;}
+/* KPI and loop cards are the buttons: the old rows of 'View…' and 'Open…' buttons sit invisibly on top */
+.st-key-kpis [data-testid="stColumn"] {position:relative;}
+.st-key-kpis [class*="st-key-kv"] {position:absolute !important; inset:0; z-index:3; margin:0 !important;}
+.st-key-kpis [class*="st-key-kv"] .stButton, .st-key-kpis [class*="st-key-kv"] button {width:100%; height:100%;}
+.st-key-kpis [class*="st-key-kv"] button {opacity:0; cursor:pointer;}
+.st-key-kpis [data-testid="stColumn"]:hover [data-testid="stMetric"] {transform:translateY(-2px);
+  box-shadow:0 2px 6px rgba(23,21,43,.10), 0 16px 34px rgba(23,21,43,.13); border-color:#CFC9F7 !important;}
+.st-key-kpis [data-testid="stColumn"]:has(button:focus-visible) [data-testid="stMetric"] {outline:2px solid #6D5EF5; outline-offset:2px;}
+.st-key-kpis [data-testid="stMetricLabel"] p::after {content:"  →"; color:#9A96AD;}
+.loop {margin:6px 0 0 0; border-radius:10px; overflow:hidden; background:#FFFFFF; border:1px solid #ECEAF1;}
+.loop > div {height:96px; box-sizing:border-box; border:0 !important; border-right:1px solid #EFEDF3 !important; border-radius:0 !important;
+  background:#FFFFFF; transition:background .15s ease;}
+.loop > div:last-child {border-right:0 !important;}
+.loop .st {color:#4B3FD0; font-size:11.5px; font-weight:700;} .loop > div:last-child .st {color:#B4441C;}
+.st-key-loopbtns {margin-top:-98px; position:relative; z-index:3;}
+.st-key-loopbtns [data-testid="stHorizontalBlock"] {gap:0 !important;}
+.st-key-loopbtns button {height:98px; opacity:0; cursor:pointer;}
+.stMainBlockContainer:has(.st-key-l0 button:hover) .loop > div:nth-child(1),
+.stMainBlockContainer:has(.st-key-l1 button:hover) .loop > div:nth-child(2),
+.stMainBlockContainer:has(.st-key-l2 button:hover) .loop > div:nth-child(3),
+.stMainBlockContainer:has(.st-key-l3 button:hover) .loop > div:nth-child(4) {background:#F6F4FF;}
+.stMainBlockContainer:has(.st-key-loopbtns button:focus-visible) .loop {outline:2px solid #6D5EF5; outline-offset:2px;}
+/* insights: tinted panels with a light-bulb mark, no side stripes */
+.insight {background:#F1EEFF; border:0 !important; border-radius:10px; padding:14px 18px 14px 46px; position:relative;}
+.insight::before {content:""; position:absolute; left:16px; top:15px; width:18px; height:18px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236D5EF5' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z'/%3E%3C/svg%3E") no-repeat;}
+.insight.money {background:#FDECEA;}
+.insight.money::before {filter:hue-rotate(110deg) saturate(1.4);}
+.insight .lbl {letter-spacing:0.04em; color:#4B3FD0;} .insight.money .lbl {color:#B42318;}
+/* evidence: highlighted customer quotes */
+.quote {border-left:0; background:#F1EEFF; border-radius:8px; padding:10px 14px; margin:8px 0 4px 0; color:#17152B; font-size:14.5px;}
+/* page header subtitle */
+.st-key-crumb_gap button {border:0 !important; background:transparent !important; padding:0 !important; min-height:0 !important; color:#4B3FD0 !important;}
+.st-key-crumb_gap button p {font-weight:500;}
+.page-sub {color:#5F5C70; font-size:14px; margin:-10px 0 14px 0;}
+@media (max-width: 640px) {.loop > div {height:auto;} .st-key-loopbtns {margin-top:0;}}
 </style>""", unsafe_allow_html=True)
 
 
@@ -317,7 +392,7 @@ if "boot" not in S:
         S.sources = validate_feedback(pd.concat([base, load_incoming()], ignore_index=True))
         S.processed = base
         S.accounts_src = S.accounts = load_accounts()
-        S.overrides, S.audit, S.runs, S.role = empty_overrides(), [], [], "Product"
+        S.overrides, S.audit, S.runs, S.role = empty_overrides(), [], [], "Customer Success"
     S.cache_extra = {}
     S.ai, S.ai_calls_total, S.session_usage = None, 0, {}
     S.page, S.gap, S.account, S.list_ver = "Overview", None, None, 0
@@ -499,10 +574,10 @@ def on_nav():
 WORDMARK = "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"
 # ------------------------------------------------------------------ welcome: choose a role (production: from sign-in)
 PERSONAS = [
-    {"role": "Product", "name": "Amit Shor", "initials": "AS", "title": "Product Manager", "bg": "#9B91FF",
-     "sees": "Gaps to review and decisions waiting on you"},
     {"role": "Customer Success", "name": "Emma Clark", "initials": "EC", "title": "Customer Success Manager",
      "bg": "#FF7A59", "sees": "Your accounts at risk and customers to update"},
+    {"role": "Product", "name": "Ryan Carter", "initials": "RC", "title": "Product Manager", "bg": "#9B91FF",
+     "sees": "Gaps to review and decisions waiting on you"},
     {"role": "RevOps", "name": "Sarah Kim", "initials": "SK", "title": "RevOps", "bg": "#B7AFFF",
      "sees": "Data quality, unmatched signals and failed records"},
 ]
@@ -577,6 +652,7 @@ def welcome():
   height:44px; border-radius:10px; margin-top:8px;}
 .st-key-enter_btn button:hover {background:#5B4DE8 !important; border-color:#5B4DE8 !important;}
 .st-key-enter_btn button p {font-size:14.5px; font-weight:600;}
+.wr-sso {color:#5F5C70; font-size:13.5px; line-height:1.5; margin:-4px 0 12px 0;}
 </style>""", unsafe_allow_html=True)
     with st.container(key="welcome"):
         left, right = st.columns([1.05, 1], vertical_alignment="center")
@@ -587,7 +663,8 @@ def welcome():
             '<p class="wl-sub">Turn customer feedback into roadmap priorities backed by revenue data.</p></div>'
             '<div class="wl-foot">Demo workspace · Illustrative data</div></div>', unsafe_allow_html=True)
         with right.container(key="wr"):
-            st.markdown('<div class="wr-title">Choose your role</div>', unsafe_allow_html=True)
+            st.markdown('<div class="wr-title">Choose your role</div><p class="wr-sso">Each team gets its own view. '
+                        'In production, Echo reads your role from single sign-on (SSO).</p>', unsafe_allow_html=True)
             for i, p in enumerate(PERSONAS):
                 on = S.pick == p["role"]
                 check = ('<span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" '
@@ -595,10 +672,10 @@ def welcome():
                          '</svg></span>') if on else ""
                 with st.container(key=f"rc_{'on' if on else 'off'}_{i}"):
                     st.markdown(f'<div class="rc"><span class="av" style="background:{p["bg"]}">{p["initials"]}</span>'
-                                f'<div class="t"><div class="n">{p["name"]}</div><div class="r">{p["title"]}</div>'
+                                f'<div class="t"><div class="n">{p["title"]}</div><div class="r">Demo user: {p["name"]}</div>'
                                 f'<div class="s">{p["sees"]}</div></div>{check}</div>', unsafe_allow_html=True)
                     st.button(f"Choose {p['title']}", key=f"pick_{i}", on_click=pick_role, args=(p["role"],), width="stretch")
-            first = next(p["name"].split()[0] for p in PERSONAS if p["role"] == S.pick)
+            first = next(p["title"] for p in PERSONAS if p["role"] == S.pick)
             st.button(f"Continue as {first} →", key="enter_btn", type="primary", width="stretch", on_click=enter_app)
 
 
@@ -637,6 +714,9 @@ def nav_item(name, icon):
         st.button(name, icon=icon, key=f"navbtn_{name.replace(' ', '_')}", on_click=nav_to, args=(name,), width="stretch")
 
 
+if os.environ.get("ECHO_SIMULATE_LATENCY"):   # test hook: makes reruns slow enough to see the loading states
+    time.sleep(float(os.environ["ECHO_SIMULATE_LATENCY"]))
+
 ME = next((p for p in PERSONAS if p["role"] == S.role), PERSONAS[0])
 with st.sidebar:
     st.markdown(f'<div class="sb-brand">{LOGO_SVG.replace("width=\"40\" height=\"40\"", "width=\"28\" height=\"28\"")}'
@@ -659,6 +739,23 @@ with st.sidebar:
                     st.button(f"{_p['name']} · {_p['title']}" + ("  ✓" if _p["role"] == S.role else ""),
                               key=f"sw_{_p['initials']}", on_click=switch_role, args=(_p["role"],), width="stretch")
 
+_NAV_JS = """<script>(function(){try{var w=window.parent,d=w.document;if(w.__echoNav)return;w.__echoNav=1;var saw=false,t=null;
+var sel='[class*="st-key-nav"] button,[class*="st-key-kv"] button,[class*="st-key-l"] button,[class*="st-key-mw"] button,'+
+'[class*="st-key-og_"] button,[class*="st-key-top_"] button,[class*="st-key-r_go_"] button,[data-testid="stDataFrame"]';
+d.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest(sel))return;saw=false;d.body.classList.add('echo-nav');
+d.querySelectorAll('[data-echo-pick]').forEach(function(x){x.removeAttribute('data-echo-pick');});
+var it=e.target.closest('[class*="st-key-nav_o"]');if(it)it.setAttribute('data-echo-pick','1');
+clearTimeout(t);t=setTimeout(function(){d.body.classList.remove('echo-nav');},8000);},true);
+var check=function(){if(!d.body.classList.contains('echo-nav'))return;
+var busy=d.querySelector('[data-testid="stStatusWidgetRunningIcon"]')||d.querySelector('[data-testid="stMain"] [data-stale="true"]');
+if(busy){saw=true;return;}if(saw){d.body.classList.remove('echo-nav');d.querySelectorAll('[data-echo-pick]').forEach(function(x){x.removeAttribute('data-echo-pick');});}};
+new w.MutationObserver(function(){w.requestAnimationFrame(check);}).observe(d.body,{subtree:true,childList:true,attributes:true,attributeFilter:['data-stale']});
+}catch(e){}})();</script>"""
+
+import streamlit.components.v1 as components
+with st.sidebar:
+    components.html(_NAV_JS, height=0)
+
 _close_n = S.pop("_close_sb", 0)
 if _close_n:   # on a phone the sidebar is an overlay: close it after navigation
     import streamlit.components.v1 as components
@@ -670,6 +767,11 @@ if _close_n:   # on a phone the sidebar is an overlay: close it after navigation
 if S.page in ("Overview", "Product gaps", "Accounts", "Updates") and not (S.page == "Product gaps" and S.gap) \
         and not (S.page == "Accounts" and S.account):
     st.markdown(f"### {S.page}")
+    _SUB = {"Overview": "Where revenue is at risk, and why.",
+            "Product gaps": "Every gap ranked by Resonance Score, revenue at risk first.",
+            "Accounts": "Every account with its gaps, revenue at risk and renewal."}
+    if S.page in _SUB:
+        st.markdown(f'<div class="page-sub">{_SUB[S.page]}</div>', unsafe_allow_html=True)
 
 if S.ai is None:
     st.info(f"No saved AI run found. Run the analysis to process {len(S.sources)} signals "
@@ -963,11 +1065,13 @@ if S.page == "Overview" and res is not None:
     up = res.updates
     need = up[up["Status"] != "Pending"] if not up.empty else up
     done = int((need["Status"] == "Echoed back").sum()) if not need.empty else 0
+    ready = int((need["Status"] == "Draft ready").sum()) if not need.empty else 0
+    eb_n, eb_ob = (f"{ready} ready", "Updates to send") if ready else (f"{done}/{len(need)}", "Updates sent")
     st.markdown(f"""<div class="loop">
       <div><div class="st">HEAR</div><div class="ob">Signals</div><div class="n">{n_sig}</div></div>
       <div><div class="st">SEE</div><div class="ob">Patterns in review</div><div class="n">{n_see}</div></div>
       <div><div class="st">SHAPE</div><div class="ob">Priorities</div><div class="n">{n_shape}</div></div>
-      <div><div class="st">ECHO BACK</div><div class="ob">Updates</div><div class="n">{done}/{len(need)}</div></div></div>""",
+      <div><div class="st">ECHO BACK</div><div class="ob">{eb_ob}</div><div class="n">{eb_n}</div></div></div>""",
                 unsafe_allow_html=True)
     lb = st.container(key="loopbtns").columns(4)
     lb[0].button("Open signals", key="l0", icon=":material/arrow_forward:", on_click=go, args=("Product gaps", None, None, "Signals"), width="stretch")
@@ -1141,7 +1245,7 @@ elif S.page == "Product gaps" and res is not None:
         gid = S.gap
         g = res.ranked.set_index("gap_id").loc[gid].to_dict()
         g["gap_id"] = gid
-        st.button("← Product gaps", on_click=back, args=("gap",))
+        st.button("Product gaps", key="crumb_gap", icon=":material/chevron_left:", on_click=back, args=("gap",))
         fr = S.frs[S.frs["record_id"] == gid]
         tags = [pill(f"{g['stage']} · {g['status']}", STATUS_KIND.get(g["status"], "neutral")),
                 pill(f"{g['confidence']} confidence", "ai"), pill(g["trend"], "warn" if g["trend"] == "Rising" else "neutral"),
@@ -1498,7 +1602,7 @@ elif S.page == "Updates" and res is not None:
     need = up[up["Status"] != "Pending"] if not up.empty else up
     rate = (need["Status"] == "Echoed back").mean() if not need.empty else 0
     m = st.columns(3)
-    m[0].metric("Echo-back rate", f"{rate:.0%}", help="Updated affected accounts ÷ affected accounts requiring an update")
+    m[0].metric("Echo-back rate", f"{rate:.0%}" if rate else "Not started", help="Updated affected accounts ÷ affected accounts requiring an update")
     m[1].metric("Draft ready", int((up["Status"] == "Draft ready").sum()) if not up.empty else 0)
     m[2].metric("Pending a Product decision", int((up["Status"] == "Pending").sum()) if not up.empty else 0,
                 help="The customer is waiting. A decision of Not planned also creates an update.")
@@ -1520,7 +1624,8 @@ elif S.page == "Updates" and res is not None:
                 st.markdown(f"**{r['Account']}** · {r['Product gap']} · {pill(r['Product decision'], STATUS_KIND.get(r['Product decision'], 'neutral'))}",
                             unsafe_allow_html=True)
                 msg = st.text_area("Suggested update (edit before sending)", r["Suggested update"], key=f"msg_{r['key']}", height=110)
-                st.code(msg, language=None)
+                with st.expander("Copy as plain text"):
+                    st.code(msg, language=None)
                 note = st.text_input("Note", key=f"note_{r['key']}")
                 if view != "Echoed back" and st.button("Mark as updated", type="primary", key=f"mark_{r['key']}"):
                     echo_back(r["key"], msg, note)

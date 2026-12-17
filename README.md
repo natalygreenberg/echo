@@ -17,7 +17,7 @@ Echo is an AI-powered product intelligence layer. It turns customer feedback fro
 | **ECHO BACK** | Updates | Every affected account gets an update task with a drafted message once Product decides, including "Not planned" |
 
 ## A 3-minute demo
-1. **Choose a role** on the entry screen: Amit (Product Manager), Emma (Customer Success Manager) or Sarah (RevOps). In production, the view comes from sign-in. **Overview** then opens on the last saved run. Note the insight: *the loudest signal doesn't always have the highest impact*, and **Unheard ARR**: revenue at risk with no vote in the CRM.
+1. **Choose a role** on the entry screen: Customer Success Manager (demo user Emma Clark), Product Manager (Ryan Carter) or RevOps (Sarah Kim). In production, the role comes from single sign-on. **Overview** then opens on the last saved run. Note the insight: *the loudest signal doesn't always have the highest impact*, and **Unheard ARR**: revenue at risk with no vote in the CRM.
 2. Three new signals are waiting (the brief's example: a reporting limitation in a call, a ticket that asks "is this a bug?", and an email). Press **Run analysis**: Claude processes the three signals live (a few seconds, about $0.03). **What changed** shows Cross-module reports moving up (#10 → #5 in the reference run) and explains why: new signals, new accounts, more impacted ARR. One account reports the gap in both a call and an email, and its ARR is counted once.
 3. Open the gap. **Overview** shows the problem, customer goal, workaround, impact (impacted ARR, at risk, not at risk, estimated revenue at risk) and the Resonance Score breakdown. **Evidence** shows every quote with its source. **Accounts** lets a CSM validate the votes Echo drafted.
 4. **Decision**: set *Planned*, a note, an owner, effort in sprints and a target date. Then open **Updates**: each affected account has a drafted message. Mark one as updated and watch the Echo-back rate move.
@@ -88,7 +88,21 @@ config/settings.yaml  Business rules, Resonance weights, models, prices, demo bu
 data/                 Mock CRM (accounts, risks, module ARR, feedback records, votes, feature requests, decisions),
                       usage, catalog, 4 channels, incoming batch, evaluation labels, saved AI run
 docs/                 Decisions and assumptions
-tests/                End-to-end tests with a fake AI provider (no API calls)
+tests/                Pipeline tests with a fake AI provider (no API calls); e2e_walkthrough.py: browser walkthrough (Playwright)
+.github/workflows/    e2e.yml: runs the browser walkthrough against the live demo every 6 hours
+```
+
+## Quality: automated browser tests (Playwright)
+
+`tests/e2e_walkthrough.py` opens Echo in a real browser, enters as each role, visits every page and opens a gap's evidence. It fails if any page shows an error, and it reports how long each page switch takes (locally: 21 switches, about 0.4 s each).
+
+- **On every change:** `python tests/e2e_walkthrough.py` against a local run.
+- **On the live demo:** GitHub Actions runs the same walkthrough every 6 hours (`.github/workflows/e2e.yml`). The visit also keeps the free hosting from putting the app to sleep.
+- **Demo video:** recorded by a Playwright walkthrough of the same screens, so it can be re-recorded after any change.
+
+```bash
+pip install playwright && python -m playwright install chromium
+python tests/e2e_walkthrough.py --url http://localhost:8501
 ```
 
 ## Known limitations and deferred work
