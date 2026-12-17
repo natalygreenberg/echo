@@ -1,0 +1,22 @@
+name: Live app check
+
+# Every 6 hours GitHub opens the live demo in a real browser (Playwright), walks every page as each role
+# and fails on any on-screen error. The visit also keeps the free Streamlit hosting from putting the app to sleep.
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  walkthrough:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright
+        run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Walk through the live app
+        run: python tests/e2e_walkthrough.py --url https://echo-loop.streamlit.app
