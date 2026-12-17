@@ -1,4 +1,6 @@
 # Echo
+[![Live app check](https://github.com/natalygreenberg/echo/actions/workflows/e2e.yml/badge.svg)](https://github.com/natalygreenberg/echo/actions/workflows/e2e.yml)
+
 **Hear beyond the noise. See the pattern. Shape what's next.**
 
 Echo is an AI-powered product intelligence layer. It turns customer feedback from every channel into evidence-backed product gaps, connects each gap to its commercial impact, helps Product prioritize what matters, and returns decisions to Customer Success.
@@ -97,7 +99,7 @@ tests/                Pipeline tests with a fake AI provider (no API calls); e2e
 `tests/e2e_walkthrough.py` opens Echo in a real browser, enters as each role, visits every page and opens a gap's evidence. It fails if any page shows an error, and it reports how long each page switch takes (locally: 21 switches, about 0.4 s each).
 
 - **On every change:** `python tests/e2e_walkthrough.py` against a local run.
-- **On the live demo:** GitHub Actions runs the same walkthrough every 6 hours (`.github/workflows/e2e.yml`). The visit also keeps the free hosting from putting the app to sleep.
+- **On the live demo:** GitHub Actions runs the same walkthrough every 6 hours (`.github/workflows/e2e.yml`) and saves a video of each role's walkthrough with the run (Actions → Live app check → a run → Artifacts). The visit also keeps the free hosting from putting the app to sleep.
 - **Demo video:** recorded by a Playwright walkthrough of the same screens, so it can be re-recorded after any change.
 
 ```bash
